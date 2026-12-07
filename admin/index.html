@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Editorial Admin — GUIDE Research &amp; Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep: #101B69;
+      --navy-dark: #0B134D;
+      --royal-blue: #302FC4;
+      --royal-hover: #2524A3;
+      --gold-academic: #D5A642;
+      --white: #FFFFFF;
+      --off-white: #F2F4FA;
+      --slate-midnight: #17213B;
+      --slate-muted: #4A5578;
+      --border-subtle: #DCE1EE;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background-color: var(--off-white); color: var(--slate-midnight); line-height: 1.6; }
+
+    .site-header { background-color: var(--navy-deep); color: var(--white); border-bottom: 4px solid var(--gold-academic); padding-block: 16px; }
+    .container { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: 24px; }
+    .header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding-inline: 16px; border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; cursor: pointer; border: 1.5px solid transparent; text-decoration: none; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn--navy { background-color: var(--navy-deep); color: var(--white); }
+    .btn--royal { background-color: var(--royal-blue); color: var(--white); }
+    .btn--royal:hover:not(:disabled) { background-color: var(--royal-hover); }
+    .btn--gold { background-color: var(--gold-academic); color: var(--slate-midnight); font-weight: 700; }
+    .btn--outline { background-color: var(--white); color: var(--navy-deep); border-color: var(--navy-deep); }
+    .btn--danger { background-color: #FFF2F2; color: #B82E2E; border-color: #E8B4B4; }
+
+    .panel { background-color: var(--white); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 24px; margin-top: 24px; }
+    .panel--navy-top { border-top: 4px solid var(--navy-deep); }
+    .panel--gold-top { border-top: 4px solid var(--gold-academic); }
+
+    .grid-main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; padding-bottom: 64px; }
+    .col-articles { grid-column: span 4; }
+    .col-editor { grid-column: span 8; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .row-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    label { font-size: 12.5px; font-weight: 700; color: var(--slate-midnight); }
+    .input, .select, .textarea { width: 100%; padding: 9px 12px; font-family: var(--font-sans); font-size: 14px; color: var(--slate-midnight); background-color: var(--off-white); border: 1.5px solid var(--border-subtle); border-radius: var(--radius-md); }
+    .textarea { min-height: 240px; line-height: 1.7; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus { outline: none; background-color: var(--white); border-color: var(--royal-blue); }
+
+    .status-bar { margin-top: 14px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 13.5px; font-weight: 500; display: none; }
+    .status-bar.is-info { display: block; background-color: rgba(48, 47, 196, 0.08); border: 1px solid var(--royal-blue); color: var(--navy-deep); }
+    .status-bar.is-error { display: block; background-color: #FFF2F2; border: 1px solid #C93B3B; color: #9E2222; }
+    .status-bar.is-ok { display: block; background-color: #EEFBF3; border: 1px solid #2A8C55; color: #1A5E38; }
+
+    .article-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .art-item { padding: 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background-color: var(--off-white); }
+    .art-item.is-editing { border-color: var(--royal-blue); background-color: rgba(48, 47, 196, 0.05); }
+    .art-item-title { font-size: 14.5px; font-weight: 700; color: var(--slate-midnight); margin-bottom: 4px; }
+    .art-item-meta { font-size: 12px; color: var(--slate-muted); margin-bottom: 10px; }
+    .art-item-btns { display: flex; gap: 8px; }
+
+    .format-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .fmt-btn { padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background-color: var(--white); color: var(--navy-deep); cursor: pointer; }
+
+    .preview-box { margin-top: 20px; padding: 22px; background-color: var(--off-white); border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+    .preview-box h2 { font-size: 18px; color: var(--navy-deep); margin: 16px 0 6px; }
+    .preview-box p { margin-bottom: 10px; font-size: 14.5px; }
+    .preview-box ul { margin: 8px 0 12px 20px; }
+    .preview-box blockquote { padding: 10px 14px; border-left: 3.5px solid var(--gold-academic); background: var(--white); margin: 12px 0; color: var(--navy-deep); }
+
+    @media (max-width: 1024px) {
+      .col-articles, .col-editor { grid-column: span 12; }
+      .row-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .row-2, .row-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <div>
+        <strong style="font-size: 18px;">GUIDE Editorial Admin</strong>
+        <span style="display: block; font-size: 12px; color: rgba(255,255,255,0.8);">Direct GitHub Publishing &amp; Substack/Medium RSS Sync</span>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <a href="../articles.html" target="_blank" rel="noopener" class="btn btn--outline">View Live Articles ↗</a>
+        <a href="../index.html" target="_blank" rel="noopener" class="btn btn--gold">Main Site ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Connection & RSS Sync Settings -->
+    <section class="panel panel--navy-top">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+        <div>
+          <strong style="font-size: 16px; color: var(--navy-deep);">1. Repository &amp; RSS Feed Configuration</strong>
+          <span style="display: block; font-size: 13px; color: var(--slate-muted);">Your GitHub token is saved locally in your browser only. Your RSS URL is saved to <code>articles.json</code> for all visitors.</span>
+        </div>
+        <button type="button" class="btn btn--navy" id="connectRepoBtn">Connect &amp; Load Live Articles</button>
+      </div>
+
+      <div class="row-4">
+        <div class="field">
+          <label for="ghOwner">GitHub Username *</label>
+          <input class="input" type="text" id="ghOwner" placeholder="e.g. Nicholasmile" />
+        </div>
+        <div class="field">
+          <label for="ghRepo">Repository Name *</label>
+          <input class="input" type="text" id="ghRepo" placeholder="e.g. guide-research" />
+        </div>
+        <div class="field">
+          <label for="ghBranch">Branch</label>
+          <input class="input" type="text" id="ghBranch" value="main" />
+        </div>
+        <div class="field">
+          <label for="ghToken">GitHub Personal Access Token *</label>
+          <input class="input" type="password" id="ghToken" placeholder="github_pat_..." />
+        </div>
+      </div>
+
+      <div class="row-2" style="align-items: end;">
+        <div class="field" style="margin-bottom: 0;">
+          <label for="rssUrlInput">Optional Substack or Medium RSS Feed URL (Auto-Syncs External Essays)</label>
+          <input class="input" type="url" id="rssUrlInput" placeholder="e.g. https://yourpublication.substack.com/feed or https://medium.com/feed/@yourhandle" />
+        </div>
+        <div>
+          <button type="button" class="btn btn--royal" id="saveRssOnlyBtn">Save RSS Feed URL to Live Site</button>
+        </div>
+      </div>
+
+      <div class="status-bar" id="globalStatus" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Manager & Editor -->
+    <div class="grid-main">
+      <!-- Left: Published Articles List -->
+      <section class="col-articles">
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong style="font-size: 16px; color: var(--navy-deep);">Published Native Articles</strong>
+            <button type="button" class="btn btn--outline" style="height: 34px; padding-inline: 12px; font-size: 12.5px;" id="newDraftBtn">+ New Draft</button>
+          </div>
+          <div class="article-list" id="publishedList">
+            <p style="font-size: 13.5px; color: var(--slate-muted);">Click <strong>Connect &amp; Load Live Articles</strong> above to load your existing articles from GitHub.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Article Composer -->
+      <section class="col-editor">
+        <div class="panel panel--gold-top">
+          <strong style="display: block; font-size: 16px; color: var(--navy-deep); margin-bottom: 14px;" id="editorHeading">Write New Article</strong>
+
+          <div class="field">
+            <label for="artTitle">Article Title *</label>
+            <input class="input" type="text" id="artTitle" placeholder="e.g. Interpreting ARDL Bounds Tests in Empirical Economics" />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="artCategory">Category</label>
+              <select class="select" id="artCategory">
+                <option value="Econometrics & Methodology">Econometrics &amp; Methodology</option>
+                <option value="Economics & Policy">Economics &amp; Policy</option>
+                <option value="Academic Writing">Academic Writing</option>
+                <option value="Career & CV Strategy">Career &amp; CV Strategy</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="artDate">Publication Date</label>
+              <input class="input" type="date" id="artDate" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="artSummary">Short Summary (Card Excerpt) *</label>
+            <input class="input" type="text" id="artSummary" placeholder="1–2 sentence overview displayed on article cards..." />
+          </div>
+
+          <div class="field">
+            <label for="artExternal">Optional External Link (If linking to a specific Substack/Medium post)</label>
+            <input class="input" type="url" id="artExternal" placeholder="Leave blank for native full-text article" />
+          </div>
+
+          <div class="field">
+            <label for="artBody">Article Body *</label>
+            <div class="format-bar">
+              <button type="button" class="fmt-btn" onclick="insertSyntax('## Section Heading')">+ Heading (##)</button>
+              <button type="button" class="fmt-btn" onclick="insertSyntax('- Key point')">+ Bullet (-)</button>
+              <button type="button" class="fmt-btn" onclick="insertSyntax('> Key takeaway quote')">+ Quote (&gt;)</button>
+              <button type="button" class="fmt-btn" onclick="insertSyntax('**bold text**')">+ Bold (**)</button>
+            </div>
+            <textarea class="textarea" id="artBody" placeholder="Write your essay here. Separate paragraphs with a blank line..."></textarea>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+            <button type="button" class="btn btn--gold" id="publishLiveBtn">Publish Directly to Live Site</button>
+            <span style="font-size: 12.5px; color: var(--slate-muted);">Commits straight to GitHub and updates Cloudflare automatically.</span>
+          </div>
+
+          <div class="preview-box" id="livePreview"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'guide_admin_gh_cfg';
+    let currentSha = null;
+    let storeData = { rssFeedUrl: '', articles: [] };
+    let editingId = null;
+
+    const ownerEl = document.getElementById('ghOwner');
+    const repoEl = document.getElementById('ghRepo');
+    const branchEl = document.getElementById('ghBranch');
+    const tokenEl = document.getElementById('ghToken');
+    const rssEl = document.getElementById('rssUrlInput');
+    const statusEl = document.getElementById('globalStatus');
+
+    const titleEl = document.getElementById('artTitle');
+    const catEl = document.getElementById('artCategory');
+    const dateEl = document.getElementById('artDate');
+    const summaryEl = document.getElementById('artSummary');
+    const extEl = document.getElementById('artExternal');
+    const bodyEl = document.getElementById('artBody');
+
+    dateEl.value = new Date().toISOString().split('T')[0];
+
+    // Load saved browser credentials
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved.owner) ownerEl.value = saved.owner;
+      if (saved.repo) repoEl.value = saved.repo;
+      if (saved.branch) branchEl.value = saved.branch;
+      if (saved.token) tokenEl.value = saved.token;
+    } catch (e) {}
+
+    function saveCredentials() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        owner: ownerEl.value.trim(),
+        repo: repoEl.value.trim(),
+        branch: branchEl.value.trim() || 'main',
+        token: tokenEl.value.trim()
+      }));
+    }
+
+    function setStatus(type, msg) {
+      statusEl.className = `status-bar is-${type}`;
+      statusEl.textContent = msg;
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function inlineFmt(str) {
+      return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function slugify(text) {
+      return text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').slice(0, 64) || `article-${Date.now()}`;
+    }
+
+    async function fetchFromGitHub() {
+      const owner = ownerEl.value.trim();
+      const repo = repoEl.value.trim();
+      const branch = branchEl.value.trim() || 'main';
+      const token = tokenEl.value.trim();
+
+      if (!owner || !repo || !token) {
+        setStatus('error', 'Please enter your GitHub Username, Repository Name, and Personal Access Token.');
+        return false;
+      }
+
+      saveCredentials();
+      setStatus('info', 'Connecting to GitHub repository...');
+
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/articles.json?ref=${encodeURIComponent(branch)}`;
+      const res = await fetch(apiUrl, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json'
+        }
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setStatus('error', `GitHub error (${res.status}): ${err.message || 'Check repository name, token permissions, and confirm articles.json exists in the root folder.'}`);
+        return false;
+      }
+
+      const data = await res.json();
+      currentSha = data.sha;
+      const decoded = JSON.parse(base64ToUtf8(data.content));
+      storeData = {
+        rssFeedUrl: decoded.rssFeedUrl || '',
+        articles: Array.isArray(decoded.articles) ? decoded.articles : []
+      };
+      rssEl.value = storeData.rssFeedUrl;
+      renderPublishedList();
+      setStatus('ok', `Connected! Loaded ${storeData.articles.length} published article(s) from ${owner}/${repo}.`);
+      return true;
+    }
+
+    async function commitToGitHub(commitMessage) {
+      const owner = ownerEl.value.trim();
+      const repo = repoEl.value.trim();
+      const branch = branchEl.value.trim() || 'main';
+      const token = tokenEl.value.trim();
+
+      if (!currentSha) {
+        const ok = await fetchFromGitHub();
+        if (!ok) return false;
+      }
+
+      setStatus('info', 'Publishing update to GitHub...');
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/articles.json`;
+      const jsonText = JSON.stringify(storeData, null, 2) + '\n';
+
+      const res = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: commitMessage,
+          content: utf8ToBase64(jsonText),
+          sha: currentSha,
+          branch
+        })
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setStatus('error', `Publish failed (${res.status}): ${err.message || 'Please click Connect & Load Live Articles and try again.'}`);
+        return false;
+      }
+
+      const result = await res.json();
+      currentSha = result.content.sha;
+      renderPublishedList();
+      setStatus('ok', 'Published! Cloudflare will automatically update your live website within ~20 seconds.');
+      return true;
+    }
+
+    function renderPublishedList() {
+      const list = document.getElementById('publishedList');
+      if (!storeData.articles.length) {
+        list.innerHTML = `<p style="font-size: 13.5px; color: var(--slate-muted);">No native articles yet. Write your first one on the right.</p>`;
+        return;
+      }
+
+      list.innerHTML = storeData.articles.map(art => `
+        <div class="art-item ${art.id === editingId ? 'is-editing' : ''}">
+          <div class="art-item-title">${escapeHtml(art.title)}</div>
+          <div class="art-item-meta">${escapeHtml(art.category)} • ${escapeHtml(art.date)}</div>
+          <div class="art-item-btns">
+            <button type="button" class="btn btn--outline" style="height: 30px; padding-inline: 10px; font-size: 12px;" onclick="loadArticleForEdit('${escapeHtml(art.id)}')">Edit</button>
+            <button type="button" class="btn btn--danger" style="height: 30px; padding-inline: 10px; font-size: 12px;" onclick="deleteArticle('${escapeHtml(art.id)}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadArticleForEdit(id) {
+      const art = storeData.articles.find(a => a.id === id);
+      if (!art) return;
+      editingId = art.id;
+      document.getElementById('editorHeading').textContent = `Editing: ${art.title}`;
+      titleEl.value = art.title;
+      catEl.value = art.category;
+      dateEl.value = art.date;
+      summaryEl.value = art.summary;
+      extEl.value = art.externalUrl || '';
+      bodyEl.value = (art.content || []).join('\n\n');
+      renderPublishedList();
+      updatePreview();
+    }
+
+    async function deleteArticle(id) {
+      const art = storeData.articles.find(a => a.id === id);
+      if (!art || !confirm(`Delete "${art.title}" from your live website?`)) return;
+      storeData.articles = storeData.articles.filter(a => a.id !== id);
+      if (editingId === id) resetEditor();
+      await commitToGitHub(`Delete article: ${art.title}`);
+    }
+
+    function resetEditor() {
+      editingId = null;
+      document.getElementById('editorHeading').textContent = 'Write New Article';
+      titleEl.value = '';
+      summaryEl.value = '';
+      extEl.value = '';
+      bodyEl.value = '';
+      dateEl.value = new Date().toISOString().split('T')[0];
+      renderPublishedList();
+      updatePreview();
+    }
+
+    function insertSyntax(snippet) {
+      const start = bodyEl.selectionStart;
+      const end = bodyEl.selectionEnd;
+      const val = bodyEl.value;
+      const prefix = start > 0 && val[start - 1] !== '\n' ? '\n' : '';
+      bodyEl.value = val.slice(0, start) + prefix + snippet + '\n' + val.slice(end);
+      bodyEl.focus();
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const preview = document.getElementById('livePreview');
+      const blocks = bodyEl.value.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      let html = `<div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--royal-blue); margin-bottom: 6px;">Live Preview</div>`;
+      html += `<strong style="display: block; font-size: 20px; color: var(--navy-deep); margin-bottom: 10px;">${escapeHtml(titleEl.value.trim() || 'Article Title Preview')}</strong>`;
+
+      let listBuf = [];
+      const flush = () => {
+        if (listBuf.length) {
+          html += `<ul>${listBuf.map(li => `<li>${inlineFmt(li)}</li>`).join('')}</ul>`;
+          listBuf = [];
+        }
+      };
+
+      blocks.forEach(line => {
+        if (line.startsWith('- ')) listBuf.push(line.slice(2));
+        else {
+          flush();
+          if (line.startsWith('## ')) html += `<h2>${inlineFmt(line.slice(3))}</h2>`;
+          else if (line.startsWith('> ')) html += `<blockquote>${inlineFmt(line.slice(2))}</blockquote>`;
+          else html += `<p>${inlineFmt(line)}</p>`;
+        }
+      });
+      flush();
+      preview.innerHTML = html;
+    }
+
+    document.getElementById('connectRepoBtn').addEventListener('click', fetchFromGitHub);
+    document.getElementById('newDraftBtn').addEventListener('click', resetEditor);
+
+    document.getElementById('saveRssOnlyBtn').addEventListener('click', async () => {
+      if (!currentSha) {
+        const ok = await fetchFromGitHub();
+        if (!ok) return;
+      }
+      storeData.rssFeedUrl = rssEl.value.trim();
+      await commitToGitHub('Update external RSS feed sync URL');
+    });
+
+    document.getElementById('publishLiveBtn').addEventListener('click', async () => {
+      const title = titleEl.value.trim();
+      const blocks = bodyEl.value.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      if (!title || !blocks.length) {
+        setStatus('error', 'Please enter both an Article Title and Article Body before publishing.');
+        return;
+      }
+
+      if (!currentSha) {
+        const ok = await fetchFromGitHub();
+        if (!ok) return;
+      }
+
+      const words = bodyEl.value.trim().split(/\s+/).filter(Boolean).length;
+      const articleObj = {
+        id: editingId || slugify(title),
+        title,
+        category: catEl.value,
+        date: dateEl.value || new Date().toISOString().split('T')[0],
+        readTime: `${Math.max(1, Math.round(words / 200))} min read`,
+        author: 'GUIDE Research & Consulting',
+        externalUrl: extEl.value.trim(),
+        summary: summaryEl.value.trim() || blocks[0].replace(/^#+\s*/, '').slice(0, 165),
+        content: blocks
+      };
+
+      storeData.rssFeedUrl = rssEl.value.trim();
+      storeData.articles = [
+        articleObj,
+        ...storeData.articles.filter(a => a.id !== articleObj.id)
+      ];
+
+      const published = await commitToGitHub(`Publish article: ${title}`);
+      if (published) {
+        editingId = articleObj.id;
+        document.getElementById('editorHeading').textContent = `Editing: ${title}`;
+        renderPublishedList();
+      }
+    });
+
+    [titleEl, catEl, dateEl, summaryEl, extEl, bodyEl].forEach(el => el.addEventListener('input', updatePreview));
+    updatePreview();
+  </script>
+</body>
+</html>

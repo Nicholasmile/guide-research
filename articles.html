@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Insights &amp; Articles — GUIDE Research &amp; Consulting</title>
+  <meta name="description" content="Econometric guides, empirical research notes, academic writing standards, and CV optimization insights by GUIDE Research & Consulting." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101B69'/%3E%3Crect x='7' y='17' width='3.5' height='8' fill='%23FFFFFF'/%3E%3Crect x='13' y='13' width='3.5' height='12' fill='%23FFFFFF'/%3E%3Crect x='19' y='9' width='3.5' height='16' fill='%23D5A642'/%3E%3Cpath d='M7 13L14 9L22 6' stroke='%23D5A642' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep: #101B69;
+      --navy-dark: #0B134D;
+      --royal-blue: #302FC4;
+      --royal-hover: #2524A3;
+      --royal-tint: rgba(48, 47, 196, 0.07);
+      --gold-academic: #D5A642;
+      --gold-soft: rgba(213, 166, 66, 0.16);
+      --white: #FFFFFF;
+      --off-white: #F2F4FA;
+      --slate-midnight: #17213B;
+      --slate-muted: #4A5578;
+      --border-subtle: #DCE1EE;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --shadow-card: 0 4px 16px -4px rgba(16, 27, 105, 0.06);
+      --shadow-lift: 0 20px 38px -12px rgba(16, 27, 105, 0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background-color: var(--off-white); color: var(--slate-midnight); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: var(--royal-blue); text-decoration: none; }
+    .container { width: 100%; max-width: 1220px; margin-inline: auto; padding-inline: 24px; }
+
+    .site-header { background-color: var(--white); border-top: 4px solid var(--navy-deep); border-bottom: 1px solid var(--border-subtle); position: sticky; top: 0; z-index: 50; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 16px; }
+    .brand-mark { display: flex; align-items: center; gap: 12px; color: var(--navy-deep); }
+    .brand-name { font-size: 19px; font-weight: 700; line-height: 1.05; }
+    .brand-sub { display: block; font-size: 11.5px; color: var(--slate-muted); margin-top: 2px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding-inline: 18px; border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 14px; font-weight: 600; cursor: pointer; border: 1.5px solid transparent; transition: background-color 0.16s ease; }
+    .btn--navy { background-color: var(--navy-deep); color: var(--white); }
+    .btn--navy:hover { background-color: var(--navy-dark); color: var(--white); }
+    .btn--royal { background-color: var(--royal-blue); color: var(--white); }
+    .btn--royal:hover { background-color: var(--royal-hover); color: var(--white); }
+    .btn--outline { background-color: var(--white); color: var(--navy-deep); border-color: var(--navy-deep); }
+    .btn--outline:hover { background-color: var(--royal-tint); color: var(--royal-blue); border-color: var(--royal-blue); }
+
+    .page-hero { background-color: var(--navy-deep); color: var(--white); border-bottom: 4px solid var(--gold-academic); padding-block: 56px; }
+    .eyebrow-gold { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-academic); margin-bottom: 10px; }
+    .page-title { font-size: clamp(30px, 3.6vw, 42px); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .page-lead { font-size: 16px; color: rgba(255, 255, 255, 0.85); max-width: 62ch; }
+
+    .controls-bar { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn { padding: 8px 15px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background-color: var(--white); color: var(--slate-midnight); font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+    .filter-btn.is-active, .filter-btn:hover { background-color: var(--royal-blue); border-color: var(--royal-blue); color: var(--white); }
+    .search-input { height: 42px; min-width: 260px; padding-inline: 14px; border-radius: var(--radius-md); border: 1.5px solid var(--border-subtle); background-color: var(--white); font-family: var(--font-sans); font-size: 14px; color: var(--slate-midnight); }
+    .search-input:focus { outline: none; border-color: var(--royal-blue); }
+
+    .articles-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; padding-block: 32px 72px; }
+    .article-card { grid-column: span 4; background-color: var(--white); border: 1px solid var(--border-subtle); border-top: 3px solid var(--gold-academic); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; transition: transform 0.22s ease, box-shadow 0.22s ease; }
+    .article-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+    .meta-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--slate-muted); margin-bottom: 10px; }
+    .cat-tag { padding: 4px 10px; border-radius: var(--radius-sm); background-color: var(--royal-tint); color: var(--royal-blue); font-weight: 700; font-size: 11.5px; }
+    .source-tag { padding: 3px 8px; border-radius: var(--radius-sm); background-color: var(--gold-soft); color: var(--navy-deep); font-weight: 700; font-size: 11px; }
+    .card-title { font-size: 19px; font-weight: 700; line-height: 1.32; color: var(--slate-midnight); margin-bottom: 10px; }
+    .card-summary { font-size: 14.5px; color: var(--slate-muted); }
+    .card-actions { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border-subtle); font-size: 13px; color: var(--slate-muted); }
+
+    .reader-backdrop { position: fixed; inset: 0; background-color: rgba(16, 27, 105, 0.58); backdrop-filter: blur(4px); display: none; align-items: flex-start; justify-content: center; padding: 36px 20px; overflow-y: auto; z-index: 200; }
+    .reader-backdrop.is-open { display: flex; }
+    .reader-sheet { width: 100%; max-width: 780px; background-color: var(--white); border-radius: var(--radius-lg); border-top: 5px solid var(--gold-academic); padding: 36px 40px; box-shadow: var(--shadow-lift); position: relative; }
+    .reader-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 24px; }
+    .reader-title { font-size: clamp(24px, 3vw, 32px); font-weight: 700; line-height: 1.24; color: var(--navy-deep); margin-bottom: 10px; }
+    .reader-sub { font-size: 13.5px; color: var(--slate-muted); margin-bottom: 24px; }
+    .reader-body p { font-size: 16px; color: var(--slate-midnight); margin-bottom: 16px; line-height: 1.75; }
+    .reader-body h2 { font-size: 20px; font-weight: 700; color: var(--navy-deep); margin: 26px 0 10px; }
+    .reader-body ul { margin: 12px 0 18px 22px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; }
+    .reader-body blockquote { margin: 20px 0; padding: 16px 20px; background-color: var(--off-white); border-left: 4px solid var(--gold-academic); border-radius: var(--radius-sm); font-weight: 500; color: var(--navy-deep); }
+    .reader-cta { margin-top: 32px; padding: 22px 24px; background-color: var(--navy-deep); color: var(--white); border-radius: var(--radius-md); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+
+    .site-footer { background-color: var(--navy-deep); color: rgba(255, 255, 255, 0.85); border-top: 4px solid var(--gold-academic); padding-block: 32px; font-size: 13.5px; }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+
+    @media (max-width: 960px) { .article-card { grid-column: span 6; } }
+    @media (max-width: 680px) { .article-card { grid-column: span 12; } .reader-sheet { padding: 24px 20px; } .search-input { width: 100%; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-mark">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#101B69"/>
+          <rect x="8" y="19" width="3.5" height="9" fill="#FFFFFF"/>
+          <rect x="14.5" y="15" width="3.5" height="13" fill="#FFFFFF"/>
+          <rect x="21" y="10" width="3.5" height="18" fill="#D5A642"/>
+          <path d="M8 15L16 10.5L24 7" stroke="#D5A642" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span>
+          <span class="brand-name">GUIDE</span>
+          <span class="brand-sub">Research &amp; Consulting</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn--outline">← Main Site</a>
+        <a href="index.html#enquiry" class="btn btn--navy">Request a Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow-gold">Publications, Essays &amp; Research Notes</span>
+      <h1 class="page-title">GUIDE Research Insights &amp; Commentary</h1>
+      <p class="page-lead">
+        Applied econometric guides, empirical methodology briefs, academic writing standards, and career positioning essays for students and researchers.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="controls-bar">
+      <div class="filter-pills" id="categoryFilters"></div>
+      <input type="search" id="articleSearch" class="search-input" placeholder="Search articles by topic or keyword..." aria-label="Search articles" />
+    </div>
+
+    <section class="articles-grid" id="articlesGrid" aria-live="polite"></section>
+  </main>
+
+  <div class="reader-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <article class="reader-sheet">
+      <div class="reader-toolbar">
+        <span class="cat-tag" id="readerCategory">Category</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn--outline" id="copyLinkBtn">Copy Article Link</button>
+          <button type="button" class="btn btn--navy" id="closeReaderBtn">Close ✕</button>
+        </div>
+      </div>
+
+      <h1 class="reader-title" id="readerTitle"></h1>
+      <div class="reader-sub" id="readerMeta"></div>
+      <div class="reader-body" id="readerContent"></div>
+
+      <div id="externalLinkWrap" style="margin-top: 20px; display: none;">
+        <a id="externalArticleLink" href="#" target="_blank" rel="noopener" class="btn btn--royal">Read Full Essay on Publication ↗</a>
+      </div>
+
+      <div class="reader-cta">
+        <div>
+          <strong style="display: block; font-size: 16px;">Need help applying this to your research or CV?</strong>
+          <span style="font-size: 13.5px; color: rgba(255,255,255,0.82);">Reach out to GUIDE Research &amp; Consulting for tailored guidance.</span>
+        </div>
+        <a href="index.html#enquiry" class="btn btn--royal" style="background-color: var(--gold-academic); color: var(--slate-midnight);">Request a Consultation</a>
+      </div>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© 2026 GUIDE Research &amp; Consulting.</span>
+      <span>WhatsApp: 09010175707 • Email: theguideanalysis@gmail.com</span>
+    </div>
+  </footer>
+
+  <script>
+    let allArticles = [];
+    let activeCategory = 'All';
+    let searchQuery = '';
+
+    const filtersContainer = document.getElementById('categoryFilters');
+    const gridContainer = document.getElementById('articlesGrid');
+    const searchInput = document.getElementById('articleSearch');
+    const readerModal = document.getElementById('readerModal');
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html || '';
+      return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function renderInlineFormatting(text) {
+      return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    async function fetchExternalRss(rssUrl) {
+      if (!rssUrl) return [];
+      const sourceLabel = rssUrl.includes('substack') ? 'Substack' : (rssUrl.includes('medium') ? 'Medium' : 'External Essay');
+      try {
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
+        const data = await res.json();
+        if (data.status === 'ok' && Array.isArray(data.items)) {
+          return data.items.map((item, i) => {
+            const cleanText = stripHtml(item.description || item.content);
+            const words = cleanText.split(/\s+/).filter(Boolean).length;
+            return {
+              id: `rss-${i}-${(item.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}`,
+              title: item.title || 'Research Essay',
+              category: (Array.isArray(item.categories) && item.categories[0]) ? item.categories[0] : 'Economics & Commentary',
+              date: (item.pubDate || '').split(' ')[0],
+              readTime: `${Math.max(2, Math.round(words / 200))} min read`,
+              author: item.author || 'GUIDE Research & Consulting',
+              sourceLabel,
+              externalUrl: item.link || rssUrl,
+              summary: cleanText.slice(0, 185) + (cleanText.length > 185 ? '...' : ''),
+              content: [
+                cleanText.slice(0, 520) + (cleanText.length > 520 ? '...' : ''),
+                `> Originally published on ${sourceLabel}. Click the button below to read the complete essay and view embedded figures.`
+              ]
+            };
+          });
+        }
+      } catch (e) { /* Fallback below */ }
+
+      try {
+        const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`);
+        const wrapped = await res.json();
+        const xml = new DOMParser().parseFromString(wrapped.contents || '', 'text/xml');
+        return Array.from(xml.querySelectorAll('item')).map((el, i) => {
+          const title = el.querySelector('title')?.textContent || 'Research Essay';
+          const link = el.querySelector('link')?.textContent || rssUrl;
+          const desc = stripHtml(el.querySelector('description')?.textContent || '');
+          const pubDate = el.querySelector('pubDate')?.textContent || '';
+          const parsedDate = pubDate ? new Date(pubDate).toISOString().split('T')[0] : '';
+          return {
+            id: `rss-${i}-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}`,
+            title,
+            category: 'Economics & Commentary',
+            date: parsedDate,
+            readTime: '5 min read',
+            author: 'GUIDE Research & Consulting',
+            sourceLabel,
+            externalUrl: link,
+            summary: desc.slice(0, 185) + (desc.length > 185 ? '...' : ''),
+            content: [
+              desc.slice(0, 520) + (desc.length > 520 ? '...' : ''),
+              `> Originally published on ${sourceLabel}. Click the button below to read the complete essay.`
+            ]
+          };
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function renderCategoryButtons() {
+      const categories = ['All', ...new Set(allArticles.map(a => a.category).filter(Boolean))];
+      filtersContainer.innerHTML = categories.map(cat => `
+        <button type="button" class="filter-btn ${cat === activeCategory ? 'is-active' : ''}" data-cat="${escapeHtml(cat)}">
+          ${escapeHtml(cat)}
+        </button>
+      `).join('');
+
+      filtersContainer.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          renderCategoryButtons();
+          renderArticles();
+        });
+      });
+    }
+
+    function renderArticles() {
+      const q = searchQuery.toLowerCase().trim();
+      const filtered = allArticles.filter(art => {
+        const matchesCat = activeCategory === 'All' || art.category === activeCategory;
+        const matchesQuery = !q ||
+          art.title.toLowerCase().includes(q) ||
+          art.summary.toLowerCase().includes(q) ||
+          art.category.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        gridContainer.innerHTML = `
+          <div class="article-card" style="grid-column: span 12;">
+            <h2 class="card-title">No matching articles found</h2>
+            <p class="card-summary">Try clearing your search keyword or switching back to "All" categories.</p>
+          </div>
+        `;
+        return;
+      }
+
+      gridContainer.innerHTML = filtered.map(art => `
+        <article class="article-card">
+          <div>
+            <div class="meta-top">
+              <span class="cat-tag">${escapeHtml(art.category)}</span>
+              <span>${art.sourceLabel ? `<span class="source-tag">${escapeHtml(art.sourceLabel)}</span>` : escapeHtml(art.readTime || '4 min read')}</span>
+            </div>
+            <h2 class="card-title">${escapeHtml(art.title)}</h2>
+            <p class="card-summary">${escapeHtml(art.summary)}</p>
+          </div>
+          <div class="card-actions">
+            <span>${escapeHtml(art.date || '')}</span>
+            <button type="button" class="btn btn--royal" style="height: 36px; padding-inline: 14px; font-size: 13px;" onclick="openArticle('${escapeHtml(art.id)}')">
+              Read Article
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function formatArticleBlocks(blocks) {
+      let html = '';
+      let listBuffer = [];
+
+      function flushList() {
+        if (listBuffer.length > 0) {
+          html += `<ul>${listBuffer.map(li => `<li>${renderInlineFormatting(li)}</li>`).join('')}</ul>`;
+          listBuffer = [];
+        }
+      }
+
+      (blocks || []).forEach(block => {
+        const line = String(block).trim();
+        if (!line) return;
+
+        if (line.startsWith('- ')) {
+          listBuffer.push(line.slice(2));
+        } else {
+          flushList();
+          if (line.startsWith('## ')) {
+            html += `<h2>${renderInlineFormatting(line.slice(3))}</h2>`;
+          } else if (line.startsWith('> ')) {
+            html += `<blockquote>${renderInlineFormatting(line.slice(2))}</blockquote>`;
+          } else {
+            html += `<p>${renderInlineFormatting(line)}</p>`;
+          }
+        }
+      });
+
+      flushList();
+      return html;
+    }
+
+    function openArticle(id) {
+      const art = allArticles.find(a => a.id === id);
+      if (!art) return;
+
+      document.getElementById('readerCategory').textContent = art.category;
+      document.getElementById('readerTitle').textContent = art.title;
+      document.getElementById('readerMeta').textContent = `${art.author || 'GUIDE Research & Consulting'} • ${art.date || ''} • ${art.readTime || '4 min read'}`;
+      document.getElementById('readerContent').innerHTML = formatArticleBlocks(art.content);
+
+      const extWrap = document.getElementById('externalLinkWrap');
+      const extLink = document.getElementById('externalArticleLink');
+      if (art.externalUrl) {
+        extWrap.style.display = 'block';
+        extLink.href = art.externalUrl;
+        extLink.textContent = `Read Full Essay on ${art.sourceLabel || 'Original Publication'} ↗`;
+      } else {
+        extWrap.style.display = 'none';
+      }
+
+      history.replaceState(null, '', `#${encodeURIComponent(art.id)}`);
+      readerModal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArticle() {
+      readerModal.classList.remove('is-open');
+      document.body.style.overflow = '';
+      history.replaceState(null, '', window.location.pathname);
+    }
+
+    document.getElementById('closeReaderBtn').addEventListener('click', closeArticle);
+    readerModal.addEventListener('click', (e) => {
+      if (e.target === readerModal) closeArticle();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && readerModal.classList.contains('is-open')) closeArticle();
+    });
+
+    document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('copyLinkBtn');
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        btn.textContent = 'Link Copied ✓';
+        setTimeout(() => { btn.textContent = 'Copy Article Link'; }, 2000);
+      } catch {
+        btn.textContent = 'Copy URL from Browser Bar';
+      }
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderArticles();
+    });
+
+    (async function init() {
+      let nativeArticles = [];
+      let rssUrl = '';
+      try {
+        const res = await fetch('articles.json', { cache: 'no-store' });
+        const payload = await res.json();
+        nativeArticles = Array.isArray(payload.articles) ? payload.articles : [];
+        rssUrl = payload.rssFeedUrl || '';
+      } catch (e) {
+        nativeArticles = [];
+      }
+
+      const rssArticles = await fetchExternalRss(rssUrl);
+      const seenTitles = new Set(nativeArticles.map(a => a.title.toLowerCase().trim()));
+      allArticles = [
+        ...nativeArticles,
+        ...rssArticles.filter(r => !seenTitles.has(r.title.toLowerCase().trim()))
+      ].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+      renderCategoryButtons();
+      renderArticles();
+
+      if (window.location.hash.length > 1) {
+        const targetId = decodeURIComponent(window.location.hash.slice(1));
+        openArticle(targetId);
+      }
+    })();
+  </script>
+</body>
+</html>

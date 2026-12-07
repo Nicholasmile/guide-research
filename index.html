@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GUIDE Research &amp; Consulting — Academic Research &amp; Econometric Advisory</title>
-  <meta name="description" content="Academic research guidance, econometric modelling (Stata, EViews, R, Python), Master's and PhD data support, and professional analytical consulting." />
+  <title>GUIDE Research &amp; Consulting — Academic Research, Econometrics &amp; CV Advisory</title>
+  <meta name="description" content="Academic research guidance, econometric modelling (Stata, EViews, R, Python), Master's and PhD data support, CV optimization, and analytical consulting." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="GUIDE Research &amp; Consulting — Academic Research &amp; Econometric Advisory" />
-  <meta property="og:description" content="Complete project support, modular chapter bundles, Master's/PhD data support, and professional research consulting." />
+  <meta property="og:title" content="GUIDE Research &amp; Consulting — Academic Research &amp; Analytical Advisory" />
+  <meta property="og:description" content="Complete project support, modular chapter bundles, Master's/PhD data support, CV optimization, and research insights." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101B69'/%3E%3Crect x='7' y='17' width='3.5' height='8' fill='%23FFFFFF'/%3E%3Crect x='13' y='13' width='3.5' height='12' fill='%23FFFFFF'/%3E%3Crect x='19' y='9' width='3.5' height='16' fill='%23D5A642'/%3E%3Cpath d='M7 13L14 9L22 6' stroke='%23D5A642' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       1. INSTITUTIONAL NAVY, ROYAL BLUE & ACADEMIC GOLD TOKENS
+       1. DESIGN SYSTEM TOKENS (DEEP NAVY, ROYAL BLUE & ACADEMIC GOLD)
        ========================================================================== */
     :root {
       --navy-deep: #101B69;
@@ -22,7 +22,7 @@
       --royal-blue: #302FC4;
       --royal-hover: #2524A3;
       --royal-tint: rgba(48, 47, 196, 0.06);
-      --royal-tint-strong: rgba(48, 47, 196, 0.11);
+      --royal-tint-strong: rgba(48, 47, 196, 0.12);
 
       --gold-academic: #D5A642;
       --gold-soft: rgba(213, 166, 66, 0.16);
@@ -47,19 +47,8 @@
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* ==========================================================================
-       2. RESET, ACCESSIBILITY & BASE STYLES
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
 
     body {
       font-family: var(--font-sans);
@@ -70,20 +59,9 @@
       overflow-x: hidden;
     }
 
-    a {
-      color: var(--royal-blue);
-      text-decoration: none;
-      transition: color 0.18s ease;
-    }
-
-    a:hover {
-      color: var(--navy-deep);
-    }
-
-    :focus-visible {
-      outline: 2.5px solid var(--royal-blue);
-      outline-offset: 2px;
-    }
+    a { color: var(--royal-blue); text-decoration: none; transition: color 0.18s ease; }
+    a:hover { color: var(--navy-deep); }
+    :focus-visible { outline: 2.5px solid var(--royal-blue); outline-offset: 2px; }
 
     .skip-link {
       position: absolute;
@@ -97,29 +75,14 @@
       font-weight: 600;
       z-index: 1000;
     }
+    .skip-link:focus { left: 16px; }
 
-    .skip-link:focus {
-      left: 16px;
-    }
-
-    /* ==========================================================================
-       3. CHOREOGRAPHED MOTION & SCROLL REVEALS
-       ========================================================================== */
     @keyframes heroFadeUp {
-      0% {
-        opacity: 0;
-        transform: translateY(26px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      0% { opacity: 0; transform: translateY(26px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
-    .hero-enter {
-      opacity: 0;
-      animation: heroFadeUp 0.8s var(--ease-out) forwards;
-    }
+    .hero-enter { opacity: 0; animation: heroFadeUp 0.8s var(--ease-out) forwards; }
     .delay-1 { animation-delay: 0.06s; }
     .delay-2 { animation-delay: 0.16s; }
     .delay-3 { animation-delay: 0.26s; }
@@ -129,128 +92,33 @@
     .reveal {
       opacity: 0;
       transform: translateY(28px) scale(0.988);
-      transition:
-        opacity 0.75s var(--ease-out),
-        transform 0.75s var(--ease-out);
+      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
       transition-delay: var(--stagger, 0ms);
     }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-enter, .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        animation: none !important;
-        transition: none !important;
-      }
+      .hero-enter, .reveal { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
     }
 
-    /* ==========================================================================
-       4. LAYOUT & SECTION BANDS
-       ========================================================================== */
-    .container {
-      width: 100%;
-      max-width: var(--container-max);
-      margin-inline: auto;
-      padding-inline: 24px;
-    }
+    .container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: 24px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); }
+    .section { padding-block: var(--section-py); }
+    .section--white { background-color: var(--white); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
 
-    .grid-12 {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: var(--grid-gap);
-    }
+    .gold-rule { width: 44px; height: 3.5px; background-color: var(--gold-academic); border-radius: 2px; margin-bottom: 14px; }
+    .eyebrow { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--royal-blue); margin-bottom: 10px; }
+    .eyebrow--gold { color: var(--gold-academic); }
 
-    .section {
-      padding-block: var(--section-py);
-    }
+    .h1-hero { font-size: clamp(34px, 3.9vw, 48px); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; color: var(--slate-midnight); margin-bottom: 18px; }
+    .h1-accent { color: var(--navy-deep); border-bottom: 3px solid var(--gold-academic); padding-bottom: 2px; }
+    .h2-section { font-size: clamp(25px, 2.6vw, 33px); font-weight: 700; line-height: 1.22; letter-spacing: -0.02em; color: var(--slate-midnight); margin-bottom: 12px; }
+    .h3-card { font-size: 18.5px; font-weight: 700; line-height: 1.34; color: var(--slate-midnight); }
+    .lead { font-size: 16.5px; color: var(--slate-muted); max-width: 63ch; line-height: 1.68; }
+    .section-header { margin-bottom: 46px; }
+    .section-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 46px; }
 
-    .section--white {
-      background-color: var(--white);
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .section--navy {
-      background-color: var(--navy-deep);
-      color: var(--white);
-    }
-
-    /* ==========================================================================
-       5. TYPOGRAPHY & ACADEMIC GOLD DECORATIVE ACCENTS
-       ========================================================================== */
-    .gold-rule {
-      width: 44px;
-      height: 3.5px;
-      background-color: var(--gold-academic);
-      border-radius: 2px;
-      margin-bottom: 14px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--royal-blue);
-      margin-bottom: 10px;
-    }
-
-    .eyebrow--gold {
-      color: var(--gold-academic);
-    }
-
-    .h1-hero {
-      font-size: clamp(34px, 3.9vw, 48px);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      color: var(--slate-midnight);
-      margin-bottom: 18px;
-    }
-
-    .h1-accent {
-      color: var(--navy-deep);
-      border-bottom: 3px solid var(--gold-academic);
-      padding-bottom: 2px;
-    }
-
-    .h2-section {
-      font-size: clamp(25px, 2.6vw, 33px);
-      font-weight: 700;
-      line-height: 1.22;
-      letter-spacing: -0.02em;
-      color: var(--slate-midnight);
-      margin-bottom: 12px;
-    }
-
-    .h3-card {
-      font-size: 18.5px;
-      font-weight: 700;
-      line-height: 1.34;
-      color: var(--slate-midnight);
-    }
-
-    .lead {
-      font-size: 16.5px;
-      color: var(--slate-muted);
-      max-width: 63ch;
-      line-height: 1.68;
-    }
-
-    .section-header {
-      margin-bottom: 46px;
-    }
-
-    /* ==========================================================================
-       6. BUTTON SYSTEM
-       ========================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -267,222 +135,42 @@
       transition: transform 0.2s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
       white-space: nowrap;
     }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -6px rgba(16, 27, 105, 0.22); }
+    .btn:active { transform: translateY(0); }
+    .btn--navy { background-color: var(--navy-deep); color: var(--white); }
+    .btn--navy:hover { background-color: var(--navy-dark); color: var(--white); }
+    .btn--royal { background-color: var(--royal-blue); color: var(--white); }
+    .btn--royal:hover { background-color: var(--royal-hover); color: var(--white); }
+    .btn--gold { background-color: var(--gold-academic); color: var(--slate-midnight); font-weight: 700; }
+    .btn--gold:hover { background-color: #DFB252; color: var(--slate-midnight); }
+    .btn--outline { background-color: var(--white); color: var(--navy-deep); border-color: var(--navy-deep); }
+    .btn--outline:hover { background-color: var(--royal-tint); border-color: var(--royal-blue); color: var(--royal-blue); }
+    .btn--full { width: 100%; }
 
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px -6px rgba(16, 27, 105, 0.22);
-    }
+    .site-header { background-color: var(--white); border-top: 4px solid var(--navy-deep); border-bottom: 1px solid var(--border-subtle); position: sticky; top: 0; z-index: 100; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 16px; }
+    .brand-mark { display: flex; align-items: center; gap: 12px; color: var(--navy-deep); }
+    .brand-name { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; color: var(--navy-deep); }
+    .brand-sub { display: block; font-size: 11.5px; font-weight: 500; color: var(--slate-muted); margin-top: 2px; }
 
-    .btn:active {
-      transform: translateY(0);
-    }
+    .nav-menu { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-menu a { font-size: 14px; font-weight: 600; color: var(--slate-midnight); padding: 8px 12px; border-radius: var(--radius-sm); transition: background-color 0.16s ease, color 0.16s ease; }
+    .nav-menu a:hover { background-color: var(--royal-tint); color: var(--royal-blue); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
 
-    .btn--navy {
-      background-color: var(--navy-deep);
-      color: var(--white);
-    }
+    .mobile-toggle { display: none; align-items: center; justify-content: center; width: 42px; height: 42px; background-color: var(--off-white); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--navy-deep); cursor: pointer; }
+    .mobile-drawer { display: none; background-color: var(--white); border-bottom: 1px solid var(--border-subtle); padding: 18px 24px 24px; }
+    .mobile-drawer.is-open { display: block; }
+    .mobile-drawer ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .mobile-drawer a { display: block; font-size: 15px; font-weight: 600; color: var(--slate-midnight); padding: 7px 10px; border-radius: var(--radius-sm); }
+    .mobile-drawer a:hover { background-color: var(--royal-tint); color: var(--royal-blue); }
 
-    .btn--navy:hover {
-      background-color: var(--navy-dark);
-      color: var(--white);
-    }
-
-    .btn--royal {
-      background-color: var(--royal-blue);
-      color: var(--white);
-    }
-
-    .btn--royal:hover {
-      background-color: var(--royal-hover);
-      color: var(--white);
-    }
-
-    .btn--gold {
-      background-color: var(--gold-academic);
-      color: var(--slate-midnight);
-      font-weight: 700;
-    }
-
-    .btn--gold:hover {
-      background-color: #DFB252;
-      color: var(--slate-midnight);
-    }
-
-    .btn--outline {
-      background-color: var(--white);
-      color: var(--navy-deep);
-      border-color: var(--navy-deep);
-    }
-
-    .btn--outline:hover {
-      background-color: var(--royal-tint);
-      border-color: var(--royal-blue);
-      color: var(--royal-blue);
-    }
-
-    .btn--full {
-      width: 100%;
-    }
-
-    /* ==========================================================================
-       7. STICKY HEADER & NAVIGATION
-       ========================================================================== */
-    .site-header {
-      background-color: var(--white);
-      border-top: 4px solid var(--navy-deep);
-      border-bottom: 1px solid var(--border-subtle);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 74px;
-      gap: 16px;
-    }
-
-    .brand-mark {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--navy-deep);
-    }
-
-    .brand-name {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-      color: var(--navy-deep);
-    }
-
-    .brand-sub {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--slate-muted);
-      margin-top: 2px;
-    }
-
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      list-style: none;
-    }
-
-    .nav-menu a {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--slate-midnight);
-      padding: 8px 13px;
-      border-radius: var(--radius-sm);
-      transition: background-color 0.16s ease, color 0.16s ease;
-    }
-
-    .nav-menu a:hover {
-      background-color: var(--royal-tint);
-      color: var(--royal-blue);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .mobile-toggle {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      background-color: var(--off-white);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      color: var(--navy-deep);
-      cursor: pointer;
-    }
-
-    .mobile-drawer {
-      display: none;
-      background-color: var(--white);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 18px 24px 24px;
-    }
-
-    .mobile-drawer.is-open {
-      display: block;
-    }
-
-    .mobile-drawer ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .mobile-drawer a {
-      display: block;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--slate-midnight);
-      padding: 7px 10px;
-      border-radius: var(--radius-sm);
-    }
-
-    .mobile-drawer a:hover {
-      background-color: var(--royal-tint);
-      color: var(--royal-blue);
-    }
-
-    /* ==========================================================================
-       8. HERO SECTION (WHITE & COOL OFF-WHITE WITH DEEP NAVY ADVISORY CARD)
-       ========================================================================== */
-    .hero {
-      background-color: var(--white);
-      border-bottom: 1px solid var(--border-subtle);
-      padding-block: 76px;
-      position: relative;
-    }
-
-    .hero-main {
-      grid-column: span 7;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .hero-strip {
-      margin-top: 34px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 22px;
-      font-size: 13.5px;
-      color: var(--slate-muted);
-    }
-
-    .hero-strip strong {
-      color: var(--navy-deep);
-      font-weight: 700;
-    }
-
-    .hero-aside {
-      grid-column: span 5;
-    }
+    .hero { background-color: var(--white); border-bottom: 1px solid var(--border-subtle); padding-block: 76px; }
+    .hero-main { grid-column: span 7; display: flex; flex-direction: column; justify-content: center; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .hero-strip { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13.5px; color: var(--slate-muted); }
+    .hero-strip strong { color: var(--navy-deep); font-weight: 700; }
+    .hero-aside { grid-column: span 5; }
 
     .card {
       background-color: var(--white);
@@ -494,703 +182,155 @@
       overflow: hidden;
       transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), border-color 0.2s ease;
     }
-
     .card::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 3px;
       background-color: var(--gold-academic);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.3s var(--ease-out);
     }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: rgba(48, 47, 196, 0.32); }
+    .card:hover::before { transform: scaleX(1); }
+    .card--navy { background-color: var(--navy-deep); border-color: var(--navy-deep); color: var(--white); }
+    .card--navy::before { transform: scaleX(1); height: 4px; }
+    .card--navy .h3-card { color: var(--white); }
 
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lift);
-      border-color: rgba(48, 47, 196, 0.32);
-    }
+    .scope-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+    .scope-list li { display: flex; align-items: flex-start; gap: 11px; font-size: 14.5px; color: rgba(255, 255, 255, 0.92); }
+    .gold-check { flex-shrink: 0; color: var(--gold-academic); margin-top: 3px; }
 
-    .card:hover::before {
-      transform: scaleX(1);
-    }
-
-    .card--navy {
-      background-color: var(--navy-deep);
-      border-color: var(--navy-deep);
-      color: var(--white);
-    }
-
-    .card--navy::before {
-      transform: scaleX(1);
-      height: 4px;
-    }
-
-    .card--navy .h3-card {
-      color: var(--white);
-    }
-
-    .scope-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .scope-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      font-size: 14.5px;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .gold-check {
-      flex-shrink: 0;
-      color: var(--gold-academic);
-      margin-top: 3px;
-    }
-
-    /* ==========================================================================
-       9. ABOUT & SERVICES
-       ========================================================================== */
     .about-left { grid-column: span 5; }
     .about-right { grid-column: span 7; display: flex; flex-direction: column; gap: 18px; }
+    .audience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+    .audience-badge { background-color: var(--white); border: 1px solid var(--border-subtle); border-left: 3.5px solid var(--royal-blue); border-radius: var(--radius-md); padding: 13px 16px; font-size: 14px; font-weight: 600; color: var(--slate-midnight); }
 
-    .audience-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 6px;
-    }
+    .service-card { grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .icon-frame { width: 44px; height: 44px; border-radius: var(--radius-md); background-color: var(--off-white); border: 1px solid var(--border-subtle); color: var(--navy-deep); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; position: relative; }
+    .icon-frame svg { stroke: var(--navy-deep); }
+    .icon-dot { position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background-color: var(--gold-academic); }
+    .service-card p { font-size: 14.5px; color: var(--slate-muted); margin-top: 8px; }
+    .service-tag { font-size: 12.5px; font-weight: 700; color: var(--royal-blue); padding-top: 12px; border-top: 1px solid var(--border-subtle); }
 
-    .audience-badge {
-      background-color: var(--white);
-      border: 1px solid var(--border-subtle);
-      border-left: 3.5px solid var(--royal-blue);
-      border-radius: var(--radius-md);
-      padding: 13px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--slate-midnight);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .service-card {
-      grid-column: span 4;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .icon-frame {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-md);
-      background-color: var(--off-white);
-      border: 1px solid var(--border-subtle);
-      color: var(--navy-deep);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-      position: relative;
-    }
-
-    .icon-frame svg {
-      stroke: var(--navy-deep);
-    }
-
-    .icon-dot {
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background-color: var(--gold-academic);
-    }
-
-    .service-card p {
-      font-size: 14.5px;
-      color: var(--slate-muted);
-      margin-top: 8px;
-    }
-
-    .service-tag {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--royal-blue);
-      padding-top: 12px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    /* ==========================================================================
-       10. PRICING CATALOGUE & POSTGRADUATE / PROFESSIONAL TIERS
-       ========================================================================== */
-    .featured-navy-panel {
-      background-color: var(--navy-deep);
-      color: var(--white);
-      border-radius: var(--radius-lg);
-      border-top: 4px solid var(--gold-academic);
-      padding: 36px;
-      box-shadow: var(--shadow-lift);
-      margin-bottom: 32px;
-    }
-
-    .featured-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      margin-bottom: 24px;
-    }
-
-    .price-figure {
-      font-size: 38px;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: -0.025em;
-      line-height: 1.05;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .featured-checklist {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px 24px;
-    }
-
-    .distinction-bar {
-      margin-top: 24px;
-      padding: 16px 20px;
-      background-color: rgba(255, 255, 255, 0.08);
-      border-left: 3.5px solid var(--gold-academic);
-      border-radius: var(--radius-md);
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .distinction-bar strong {
-      color: var(--gold-academic);
-    }
+    .featured-navy-panel { background-color: var(--navy-deep); color: var(--white); border-radius: var(--radius-lg); border-top: 4px solid var(--gold-academic); padding: 36px; box-shadow: var(--shadow-lift); margin-bottom: 32px; }
+    .featured-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); margin-bottom: 24px; }
+    .price-figure { font-size: 38px; font-weight: 700; color: var(--white); letter-spacing: -0.025em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .featured-checklist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; }
+    .distinction-bar { margin-top: 24px; padding: 16px 20px; background-color: rgba(255, 255, 255, 0.08); border-left: 3.5px solid var(--gold-academic); border-radius: var(--radius-md); font-size: 14px; color: rgba(255, 255, 255, 0.92); }
+    .distinction-bar strong { color: var(--gold-academic); }
 
     .bundles-col { grid-column: span 7; }
     .standalone-col { grid-column: span 5; display: flex; flex-direction: column; gap: var(--grid-gap); }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    .rate-table { width: 100%; border-collapse: collapse; }
+    .rate-table th { text-align: left; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-muted); padding-bottom: 12px; border-bottom: 1.5px solid var(--border-subtle); }
+    .rate-table th:last-child, .rate-table td:last-child { text-align: right; }
+    .rate-table tr { transition: background-color 0.18s ease; }
+    .rate-table tr.is-selected { background-color: var(--royal-tint); }
+    .rate-table td { padding: 14px 8px; border-bottom: 1px solid var(--border-subtle); font-size: 14.5px; vertical-align: middle; }
+    .rate-table tr:last-child td { border-bottom: none; padding-bottom: 4px; }
+    .rate-name { font-weight: 700; color: var(--slate-midnight); display: block; }
+    .rate-desc { font-size: 13px; color: var(--slate-muted); display: block; margin-top: 2px; }
+    .rate-fee { font-weight: 700; color: var(--navy-deep); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
+    .pick-btn { display: inline-block; margin-left: 10px; padding: 5px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--royal-blue); background-color: var(--white); color: var(--royal-blue); font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background-color 0.16s ease, color 0.16s ease; }
+    .pick-btn:hover, tr.is-selected .pick-btn { background-color: var(--royal-blue); color: var(--white); }
 
-    .rate-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
+    .bespoke-grid { margin-top: 32px; }
+    .bespoke-card { grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; border-top: 3.5px solid var(--royal-blue); }
+    .bespoke-card--gold { border-top-color: var(--gold-academic); }
+    .bespoke-card--navy { border-top-color: var(--navy-deep); }
+    .bespoke-card p { font-size: 14.5px; color: var(--slate-muted); margin-top: 10px; }
+    .mini-bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-top: 12px; font-size: 13.5px; color: var(--slate-midnight); }
+    .mini-bullets li { display: flex; align-items: flex-start; gap: 8px; }
+    .mini-bullets span.dot { color: var(--gold-academic); font-weight: 700; }
+    .bespoke-footer { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+    .bespoke-price-title { font-size: 14px; font-weight: 700; color: var(--navy-deep); }
+    .bespoke-price-sub { display: block; font-size: 12.5px; font-weight: 400; color: var(--slate-muted); }
 
-    .rate-table th {
-      text-align: left;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--slate-muted);
-      padding-bottom: 12px;
-      border-bottom: 1.5px solid var(--border-subtle);
-    }
+    .article-preview-card { grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .article-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--slate-muted); margin-bottom: 10px; }
+    .cat-pill { display: inline-block; padding: 4px 10px; border-radius: var(--radius-sm); background-color: var(--royal-tint); color: var(--royal-blue); font-weight: 700; font-size: 11.5px; }
+    .source-badge { display: inline-block; padding: 3px 8px; border-radius: var(--radius-sm); background-color: var(--gold-soft); color: var(--navy-deep); font-weight: 700; font-size: 11px; }
+    .article-preview-card p { font-size: 14.5px; color: var(--slate-muted); margin-top: 8px; }
+    .read-more-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--royal-blue); padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+    .read-more-link:hover { color: var(--navy-deep); }
 
-    .rate-table th:last-child,
-    .rate-table td:last-child {
-      text-align: right;
-    }
+    .step-card { grid-column: span 3; }
+    .step-badge { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: var(--radius-sm); background-color: var(--navy-deep); color: var(--gold-academic); font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+    .step-card p { font-size: 14px; color: var(--slate-muted); margin-top: 8px; }
 
-    .rate-table tr {
-      transition: background-color 0.18s ease;
-    }
+    .term-card { grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .term-card p { font-size: 14.5px; color: var(--slate-muted); margin-top: 8px; }
+    .term-pill { display: inline-block; align-self: flex-start; padding: 5px 12px; border-radius: var(--radius-sm); background-color: var(--off-white); border: 1px solid var(--border-subtle); font-size: 12.5px; font-weight: 700; color: var(--navy-deep); }
 
-    .rate-table tr.is-selected {
-      background-color: var(--royal-tint);
-    }
+    .faq-stack { max-width: 840px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background-color: var(--white); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; transition: border-color 0.2s ease; }
+    .faq-item[data-open="true"] { border-color: var(--royal-blue); }
+    .faq-btn { width: 100%; background: none; border: none; padding: 20px 24px; text-align: left; font-family: var(--font-sans); font-size: 16px; font-weight: 600; color: var(--slate-midnight); display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer; }
+    .faq-btn:hover { background-color: var(--off-white); }
+    .faq-chevron { flex-shrink: 0; color: var(--royal-blue); transition: transform 0.22s ease; }
+    .faq-item[data-open="true"] .faq-chevron { transform: rotate(180deg); }
+    .faq-body { display: none; padding: 0 24px 20px; font-size: 15px; color: var(--slate-muted); line-height: 1.65; }
+    .faq-item[data-open="true"] .faq-body { display: block; }
 
-    .rate-table td {
-      padding: 14px 8px;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 14.5px;
-      vertical-align: middle;
-    }
-
-    .rate-table tr:last-child td {
-      border-bottom: none;
-      padding-bottom: 4px;
-    }
-
-    .rate-name {
-      font-weight: 700;
-      color: var(--slate-midnight);
-      display: block;
-    }
-
-    .rate-desc {
-      font-size: 13px;
-      color: var(--slate-muted);
-      display: block;
-      margin-top: 2px;
-    }
-
-    .rate-fee {
-      font-weight: 700;
-      color: var(--navy-deep);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .pick-btn {
-      display: inline-block;
-      margin-left: 10px;
-      padding: 5px 12px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--royal-blue);
-      background-color: var(--white);
-      color: var(--royal-blue);
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.16s ease, color 0.16s ease;
-    }
-
-    .pick-btn:hover,
-    tr.is-selected .pick-btn {
-      background-color: var(--royal-blue);
-      color: var(--white);
-    }
-
-    /* Bespoke Master's/PhD & Professional Tiers */
-    .bespoke-grid {
-      margin-top: 32px;
-    }
-
-    .bespoke-card {
-      grid-column: span 6;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-      border-top: 3.5px solid var(--royal-blue);
-    }
-
-    .bespoke-card--gold {
-      border-top-color: var(--gold-academic);
-    }
-
-    .bespoke-card p {
-      font-size: 15px;
-      color: var(--slate-muted);
-      margin-top: 10px;
-    }
-
-    .bespoke-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .bespoke-price-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--navy-deep);
-    }
-
-    .bespoke-price-sub {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 400;
-      color: var(--slate-muted);
-    }
-
-    /* ==========================================================================
-       11. PROCESS, TERMS & FAQ
-       ========================================================================== */
-    .step-card {
-      grid-column: span 3;
-    }
-
-    .step-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: var(--radius-sm);
-      background-color: var(--navy-deep);
-      color: var(--gold-academic);
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .step-card p {
-      font-size: 14px;
-      color: var(--slate-muted);
-      margin-top: 8px;
-    }
-
-    .term-card {
-      grid-column: span 4;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .term-card p {
-      font-size: 14.5px;
-      color: var(--slate-muted);
-      margin-top: 8px;
-    }
-
-    .term-pill {
-      display: inline-block;
-      align-self: flex-start;
-      padding: 5px 12px;
-      border-radius: var(--radius-sm);
-      background-color: var(--off-white);
-      border: 1px solid var(--border-subtle);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--navy-deep);
-    }
-
-    .faq-stack {
-      max-width: 840px;
-      margin-inline: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .faq-item {
-      background-color: var(--white);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-
-    .faq-item[data-open="true"] {
-      border-color: var(--royal-blue);
-    }
-
-    .faq-btn {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 20px 24px;
-      text-align: left;
-      font-family: var(--font-sans);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--slate-midnight);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      cursor: pointer;
-    }
-
-    .faq-btn:hover {
-      background-color: var(--off-white);
-    }
-
-    .faq-chevron {
-      flex-shrink: 0;
-      color: var(--royal-blue);
-      transition: transform 0.22s ease;
-    }
-
-    .faq-item[data-open="true"] .faq-chevron {
-      transform: rotate(180deg);
-    }
-
-    .faq-body {
-      display: none;
-      padding: 0 24px 20px;
-      font-size: 15px;
-      color: var(--slate-muted);
-      line-height: 1.65;
-    }
-
-    .faq-item[data-open="true"] .faq-body {
-      display: block;
-    }
-
-    /* ==========================================================================
-       12. ENQUIRY FORM & DEEP NAVY FOOTER
-       ========================================================================== */
     .contact-col { grid-column: span 5; display: flex; flex-direction: column; gap: 20px; }
     .form-col { grid-column: span 7; }
+    .channel-box { padding: 16px 18px; border-radius: var(--radius-md); background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); margin-top: 12px; }
+    .channel-label { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-academic); margin-bottom: 3px; }
+    .channel-val { font-size: 15.5px; font-weight: 600; color: var(--white); }
+    .channel-val:hover { color: var(--gold-academic); }
 
-    .channel-box {
-      padding: 16px 18px;
-      border-radius: var(--radius-md);
-      background-color: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      margin-top: 12px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field--full { grid-column: 1 / -1; }
+    .field label { font-size: 13.5px; font-weight: 600; color: var(--slate-midnight); }
+    .input, .select, .textarea { width: 100%; height: 46px; padding-inline: 14px; font-family: var(--font-sans); font-size: 15px; color: var(--slate-midnight); background-color: var(--off-white); border: 1.5px solid var(--border-subtle); border-radius: var(--radius-md); transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease; }
+    .textarea { height: auto; min-height: 106px; padding-block: 12px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus { outline: none; background-color: var(--white); border-color: var(--royal-blue); box-shadow: 0 0 0 3px var(--royal-tint-strong); }
+    .input[aria-invalid="true"], .select[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: #C93B3B; }
+    .error-msg { font-size: 12px; color: #B82E2E; display: none; }
+    .input[aria-invalid="true"] + .error-msg, .select[aria-invalid="true"] + .error-msg, .textarea[aria-invalid="true"] + .error-msg { display: block; }
+    .handoff-note { margin-top: 14px; font-size: 12.5px; color: var(--slate-muted); }
+    .feedback-banner { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-md); background-color: var(--royal-tint); border: 1.5px solid var(--royal-blue); color: var(--navy-deep); font-size: 14px; font-weight: 500; display: none; }
+    .feedback-banner.is-visible { display: block; }
 
-    .channel-label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--gold-academic);
-      margin-bottom: 3px;
-    }
-
-    .channel-val {
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--white);
-    }
-
-    .channel-val:hover {
-      color: var(--gold-academic);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field--full {
-      grid-column: 1 / -1;
-    }
-
-    .field label {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--slate-midnight);
-    }
-
-    .input,
-    .select,
-    .textarea {
-      width: 100%;
-      height: 46px;
-      padding-inline: 14px;
-      font-family: var(--font-sans);
-      font-size: 15px;
-      color: var(--slate-midnight);
-      background-color: var(--off-white);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .textarea {
-      height: auto;
-      min-height: 106px;
-      padding-block: 12px;
-      resize: vertical;
-    }
-
-    .input:focus,
-    .select:focus,
-    .textarea:focus {
-      outline: none;
-      background-color: var(--white);
-      border-color: var(--royal-blue);
-      box-shadow: 0 0 0 3px var(--royal-tint-strong);
-    }
-
-    .input[aria-invalid="true"],
-    .select[aria-invalid="true"],
-    .textarea[aria-invalid="true"] {
-      border-color: #C93B3B;
-    }
-
-    .error-msg {
-      font-size: 12px;
-      color: #B82E2E;
-      display: none;
-    }
-
-    .input[aria-invalid="true"] + .error-msg,
-    .select[aria-invalid="true"] + .error-msg,
-    .textarea[aria-invalid="true"] + .error-msg {
-      display: block;
-    }
-
-    .handoff-note {
-      margin-top: 14px;
-      font-size: 12.5px;
-      color: var(--slate-muted);
-    }
-
-    .feedback-banner {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      background-color: var(--royal-tint);
-      border: 1.5px solid var(--royal-blue);
-      color: var(--navy-deep);
-      font-size: 14px;
-      font-weight: 500;
-      display: none;
-    }
-
-    .feedback-banner.is-visible {
-      display: block;
-    }
-
-    .site-footer {
-      background-color: var(--navy-deep);
-      color: var(--white);
-      border-top: 4px solid var(--gold-academic);
-      padding-block: 60px 36px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 32px;
-      padding-bottom: 36px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
+    .site-footer { background-color: var(--navy-deep); color: var(--white); border-top: 4px solid var(--gold-academic); padding-block: 60px 36px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; padding-bottom: 36px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
     .footer-brand { grid-column: span 5; }
     .footer-nav { grid-column: span 3; }
     .footer-contact { grid-column: span 4; }
+    .footer-heading { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gold-academic); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; }
+    .footer-links a { color: rgba(255, 255, 255, 0.88); }
+    .footer-links a:hover { color: var(--gold-academic); }
+    .footer-bottom { padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: rgba(255, 255, 255, 0.72); }
 
-    .footer-heading {
-      font-size: 12.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--gold-academic);
-      margin-bottom: 14px;
-    }
-
-    .footer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 14.5px;
-    }
-
-    .footer-links a {
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    .footer-links a:hover {
-      color: var(--gold-academic);
-    }
-
-    .footer-bottom {
-      padding-top: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    /* ==========================================================================
-       13. RESPONSIVE BREAKPOINTS
-       ========================================================================== */
     @media (max-width: 1024px) {
-      :root {
-        --section-py: 68px;
-      }
-
-      .hero-main,
-      .hero-aside,
-      .about-left,
-      .about-right,
-      .bundles-col,
-      .standalone-col,
-      .contact-col,
-      .form-col {
-        grid-column: span 12;
-      }
-
-      .service-card,
-      .bespoke-card,
-      .step-card,
-      .term-card {
-        grid-column: span 6;
-      }
-
-      .featured-checklist {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .footer-brand,
-      .footer-nav,
-      .footer-contact {
-        grid-column: span 12;
-      }
+      :root { --section-py: 68px; }
+      .hero-main, .hero-aside, .about-left, .about-right, .bundles-col, .standalone-col, .contact-col, .form-col, .footer-brand, .footer-nav, .footer-contact { grid-column: span 12; }
+      .service-card, .bespoke-card, .article-preview-card, .step-card, .term-card { grid-column: span 6; }
+      .featured-checklist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 768px) {
       .hero { padding-block: 52px; }
-      .nav-menu,
-      .nav-actions .btn--outline { display: none; }
+      .nav-menu, .nav-actions .btn--outline { display: none; }
       .mobile-toggle { display: inline-flex; }
-
-      .service-card,
-      .bespoke-card,
-      .step-card,
-      .term-card {
-        grid-column: span 12;
-      }
-
-      .audience-grid,
-      .featured-checklist,
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .card,
-      .featured-navy-panel {
-        padding: 24px;
-      }
+      .service-card, .bespoke-card, .article-preview-card, .step-card, .term-card { grid-column: span 12; }
+      .audience-grid, .featured-checklist, .form-grid { grid-template-columns: 1fr; }
+      .card, .featured-navy-panel { padding: 24px; }
     }
   </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- ========================================================================
-       HEADER & NAVIGATION
-       ======================================================================== -->
   <header class="site-header">
     <div class="container nav-bar">
-      <a href="#" class="brand-mark" aria-label="GUIDE Research and Consulting">
+      <a href="index.html" class="brand-mark" aria-label="GUIDE Research and Consulting">
         <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
           <rect width="36" height="36" rx="8" fill="#101B69"/>
           <rect x="8" y="19" width="3.5" height="9" fill="#FFFFFF"/>
@@ -1208,15 +348,16 @@
         <ul class="nav-menu">
           <li><a href="#about">About</a></li>
           <li><a href="#services">Services</a></li>
-          <li><a href="#pricing">Packages &amp; Rates</a></li>
-          <li><a href="#advanced-support">Master's, PhD &amp; Pro</a></li>
+          <li><a href="#pricing">Rate Card</a></li>
+          <li><a href="#cv-advisory">CV &amp; Career</a></li>
+          <li><a href="articles.html">Articles</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="https://wa.me/2349010175707" target="_blank" rel="noopener" class="btn btn--outline">WhatsApp</a>
-        <a href="#enquiry" class="btn btn--navy">Request a Quotation</a>
+        <a href="articles.html" class="btn btn--outline">Read Articles</a>
+        <a href="#enquiry" class="btn btn--navy">Request a Quote</a>
         <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -1228,8 +369,9 @@
         <li><a href="#about">About GUIDE</a></li>
         <li><a href="#services">Core Service Areas</a></li>
         <li><a href="#pricing">Packages &amp; Rate Card</a></li>
-        <li><a href="#advanced-support">Master's, PhD &amp; Pro Research</a></li>
-        <li><a href="#process">Engagement Process</a></li>
+        <li><a href="#advanced-support">Master's, PhD &amp; Pro</a></li>
+        <li><a href="#cv-advisory">CV Optimization &amp; Career Advisory</a></li>
+        <li><a href="articles.html">Articles &amp; Research Insights</a></li>
         <li><a href="#faq">Frequently Asked Questions</a></li>
         <li><a href="#enquiry">Discuss Your Research</a></li>
       </ul>
@@ -1238,27 +380,25 @@
   </header>
 
   <main id="main-content">
-    <!-- ======================================================================
-         HERO SECTION
-         ====================================================================== -->
     <section class="hero">
       <div class="container grid-12">
         <div class="hero-main">
           <div class="gold-rule hero-enter delay-1"></div>
-          <span class="eyebrow hero-enter delay-1">Academic Research &amp; Econometric Advisory</span>
+          <span class="eyebrow hero-enter delay-1">Academic Research, Econometrics &amp; Career Advisory</span>
           <h1 class="h1-hero hero-enter delay-2">
-            Methodological Rigour &amp; <span class="h1-accent">Empirical</span> Precision for Academic Research.
+            Methodological Rigour &amp; <span class="h1-accent">Empirical</span> Precision for Research &amp; Career Growth.
           </h1>
           <p class="lead hero-enter delay-3">
-            GUIDE Research &amp; Consulting supports undergraduate students, Master’s and PhD candidates, and independent researchers with structured chapter development, econometric modelling, data generation, and academic documentation.
+            GUIDE Research &amp; Consulting supports undergraduate students, Master’s and PhD candidates, independent researchers, and early-career professionals with structured chapter development, econometric modelling, data generation, and academic CV optimization.
           </p>
           <div class="hero-actions hero-enter delay-4">
             <a href="#enquiry" class="btn btn--navy">Discuss Your Research</a>
             <a href="#pricing" class="btn btn--royal">Explore Packages &amp; Rates</a>
+            <a href="articles.html" class="btn btn--outline">Research Articles</a>
           </div>
           <div class="hero-strip hero-enter delay-5">
             <span><strong>Analytical Stack:</strong> Stata • EViews • R • Python</span>
-            <span><strong>Standards:</strong> APA &amp; Harvard Formatting</span>
+            <span><strong>Documentation:</strong> APA, Harvard &amp; Academic CVs</span>
             <span><strong>Terms:</strong> 3-Phase Milestone Plan</span>
           </div>
         </div>
@@ -1266,19 +406,19 @@
         <aside class="hero-aside hero-enter delay-3">
           <div class="card card--navy">
             <span class="eyebrow eyebrow--gold">Advisory Scope</span>
-            <h2 class="h3-card">Structured Support Across Every Stage of Empirical Inquiry</h2>
+            <h2 class="h3-card">Structured Support Across Empirical Inquiry &amp; Positioning</h2>
             <ul class="scope-list">
               <li>
                 <svg class="gold-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><strong>Tiered Academic Support:</strong> Fixed-rate chapter bundles alongside tailored data support for Master’s, PhD, and policy researchers.</span>
+                <span><strong>Tiered Research Support:</strong> Fixed-rate chapter bundles alongside custom data support for Master’s, PhD, and policy researchers.</span>
               </li>
               <li>
                 <svg class="gold-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><strong>3-Phase Payment Plan:</strong> Installment payments spread across three verified project milestones.</span>
+                <span><strong>CV &amp; Application Optimization:</strong> Academic CVs, Statements of Purpose (SOPs), and LinkedIn positioning for scholars and analysts.</span>
               </li>
               <li>
                 <svg class="gold-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><strong>Supervisor Feedback Revisions:</strong> Free adjustments within your agreed project scope.</span>
+                <span><strong>3-Phase Payment Plan &amp; Revisions:</strong> Milestone-spread installments with free supervisor feedback adjustments within scope.</span>
               </li>
               <li>
                 <svg class="gold-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1293,9 +433,6 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         ABOUT GUIDE (COOL OFF-WHITE BAND)
-         ====================================================================== -->
     <section id="about" class="section">
       <div class="container grid-12">
         <div class="about-left reveal">
@@ -1303,37 +440,34 @@
           <span class="eyebrow">About GUIDE</span>
           <h2 class="h2-section">An Analytical Consultancy Built on Empirical Credibility</h2>
           <p class="lead" style="font-size: 16px;">
-            Rigorous research demands defensible theoretical framing, accurate econometric specification, verifiable data sourcing, and clear interpretation.
+            Rigorous research demands defensible theoretical framing, accurate econometric specification, verifiable data sourcing, and clear communication.
           </p>
         </div>
 
         <div class="about-right reveal" style="--stagger: 120ms;">
           <p style="font-size: 16px; color: var(--slate-midnight);">
-            GUIDE Research &amp; Consulting works directly with researchers to bridge conceptual research questions and sound quantitative execution. Whether you are developing proposal chapters, manipulating complex postgraduate datasets, or preparing for oral defense, every deliverable aligns with your institutional guidelines.
+            GUIDE Research &amp; Consulting works directly with students, researchers, and professionals to bridge conceptual research questions and sound quantitative execution. Beyond thesis and empirical consulting, we help scholars articulate their research outputs through optimized academic CVs, statements of purpose, and analytical portfolios.
           </p>
           <div>
             <div style="font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--navy-deep); margin-bottom: 10px;">Who We Serve</div>
             <div class="audience-grid">
-              <div class="audience-badge">Undergraduate Students</div>
+              <div class="audience-badge">Undergraduate &amp; Postgraduate Students</div>
               <div class="audience-badge">Master’s &amp; PhD Researchers</div>
-              <div class="audience-badge">Independent Researchers</div>
-              <div class="audience-badge">Policy Analysts &amp; Professionals</div>
+              <div class="audience-badge">Independent &amp; Policy Analysts</div>
+              <div class="audience-badge">Graduate School &amp; Fellowship Applicants</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         CORE SERVICE AREAS (PURE WHITE BAND)
-         ====================================================================== -->
     <section id="services" class="section section--white">
       <div class="container">
         <div class="section-header reveal">
           <div class="gold-rule"></div>
           <span class="eyebrow">Practice Areas</span>
-          <h2 class="h2-section">Core Research &amp; Analytical Services</h2>
-          <p class="lead">Comprehensive support across chapter development, literature curation, econometric estimation, and defense preparation.</p>
+          <h2 class="h2-section">Core Research, Analytical &amp; Advisory Services</h2>
+          <p class="lead">Comprehensive support across chapter development, econometric estimation, postgraduate data manipulation, and academic career positioning.</p>
         </div>
 
         <div class="grid-12">
@@ -1349,7 +483,7 @@
             <div class="service-tag">Full Manuscripts or Single Chapters</div>
           </article>
 
-          <article class="card service-card reveal" style="--stagger: 90ms;">
+          <article class="card service-card reveal" style="--stagger: 80ms;">
             <div>
               <div class="icon-frame" aria-hidden="true">
                 <span class="icon-dot"></span>
@@ -1361,7 +495,7 @@
             <div class="service-tag">Peer-Reviewed Literature Curation</div>
           </article>
 
-          <article class="card service-card reveal" style="--stagger: 180ms;">
+          <article class="card service-card reveal" style="--stagger: 160ms;">
             <div>
               <div class="icon-frame" aria-hidden="true">
                 <span class="icon-dot"></span>
@@ -1385,46 +519,42 @@
             <div class="service-tag">Secondary, Panel &amp; Survey Datasets</div>
           </article>
 
-          <article class="card service-card reveal" style="--stagger: 90ms;">
+          <article class="card service-card reveal" style="--stagger: 80ms;">
             <div>
               <div class="icon-frame" aria-hidden="true">
                 <span class="icon-dot"></span>
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
               </div>
-              <h3 class="h3-card">Editing, Formatting &amp; Plagiarism Audit</h3>
-              <p>Complete preliminary pages, tables and figures indexing, appendix compilation, and similarity checking with an official report.</p>
+              <h3 class="h3-card">Editing, Formatting &amp; Defense Prep</h3>
+              <p>Preliminary pages, tables and figures indexing, plagiarism verification with official reports, and one-on-one defense coaching.</p>
             </div>
-            <div class="service-tag">Submission-Ready Documentation</div>
+            <div class="service-tag">Submission &amp; Defense Readiness</div>
           </article>
 
-          <article class="card service-card reveal" style="--stagger: 180ms;">
+          <article class="card service-card reveal" style="--stagger: 160ms;">
             <div>
               <div class="icon-frame" aria-hidden="true">
                 <span class="icon-dot"></span>
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
               </div>
-              <h3 class="h3-card">Academic Defense Preparation</h3>
-              <p>Structured defense coaching, presentation tips, and review of probable examiner questions on your methodology and empirical findings.</p>
+              <h3 class="h3-card">CV Optimization &amp; Career Documentation</h3>
+              <p>Academic CVs, ATS-ready analytical resumes, Statements of Purpose (SOPs), and LinkedIn profile positioning for research and graduate applications.</p>
             </div>
-            <div class="service-tag">Included in Complete Package</div>
+            <div class="service-tag">Academic &amp; Analytical Career Positioning</div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         PRICING CATALOGUE + POSTGRADUATE & PROFESSIONAL TIERS (COOL OFF-WHITE)
-         ====================================================================== -->
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-header reveal">
           <div class="gold-rule"></div>
           <span class="eyebrow">Consultancy Rate Card</span>
-          <h2 class="h2-section">Packages, Chapter Bundles &amp; Research Support</h2>
-          <p class="lead">Transparent pricing across full-project execution, modular chapter bundles, standalone technical services, and bespoke postgraduate or professional assignments.</p>
+          <h2 class="h2-section">Packages, Chapter Bundles &amp; Specialised Advisory</h2>
+          <p class="lead">Transparent pricing across full-project execution, modular chapter bundles, standalone technical services, and bespoke research or CV advisory.</p>
         </div>
 
-        <!-- Deep Navy Featured Complete Project Package -->
         <div class="featured-navy-panel reveal">
           <div class="featured-top">
             <div>
@@ -1471,13 +601,12 @@
           </div>
         </div>
 
-        <!-- Chapter Bundles & Standalone Services -->
         <div class="grid-12">
           <div class="card bundles-col reveal">
             <h3 class="h3-card" style="margin-bottom: 4px;">Chapter Bundles &amp; Breakdown</h3>
             <p style="font-size: 13.5px; color: var(--slate-muted); margin-bottom: 18px;">Click <strong>Select</strong> on any row to highlight and pre-fill your enquiry brief.</p>
             <div class="table-wrap">
-              <table class="rate-table" id="rateTableMain">
+              <table class="rate-table">
                 <thead>
                   <tr>
                     <th scope="col">Chapter Scope</th>
@@ -1609,7 +738,6 @@
           </div>
         </div>
 
-        <!-- Advanced Postgraduate & Professional Research Tiers -->
         <div id="advanced-support" class="grid-12 bespoke-grid">
           <article class="card bespoke-card reveal" style="--stagger: 0ms;">
             <div>
@@ -1619,7 +747,7 @@
                 For Master's and PhD researchers, GUIDE Research &amp; Consulting provides specialised support in rigorous data generation and manipulation, tailored to the technical and methodological demands of advanced academic research.
               </p>
               <p>
-                We understand that postgraduate research requires careful attention to data quality, methodological consistency and analytical precision. Our support is designed to help researchers meet these demands through robust data-focused solutions.
+                We ensure careful attention to data quality, methodological consistency, and analytical precision across complex dissertation datasets.
               </p>
             </div>
             <div class="bespoke-footer">
@@ -1627,19 +755,19 @@
                 <span class="bespoke-price-title">Pricing: Available upon request</span>
                 <span class="bespoke-price-sub">Tailored to dissertation scope &amp; technical demands</span>
               </div>
-              <a href="#enquiry" onclick="selectServiceOption('Advanced Research Data Support (Master\'s / PhD) — Quote Request')" class="btn btn--royal">Request a Quotation</a>
+              <a href="#enquiry" onclick="selectServiceOption('Advanced Research Data Support (Master\'s / PhD) — Quote Request')" class="btn btn--royal btn--full">Request a Quotation</a>
             </div>
           </article>
 
-          <article class="card bespoke-card bespoke-card--gold reveal" style="--stagger: 120ms;">
+          <article class="card bespoke-card bespoke-card--gold reveal" style="--stagger: 90ms;">
             <div>
               <span class="eyebrow">Practitioners &amp; Analysts</span>
               <h3 class="h3-card">Professional Research &amp; Analytical Services</h3>
               <p>
-                We also work with independent researchers, policy analysts, academic professionals and other research practitioners who require specialised research and analytical support.
+                We also work with independent researchers, policy analysts, academic professionals, and other research practitioners who require specialised research and analytical support.
               </p>
               <p>
-                Whether you are developing empirical reports, policy evaluations, or working manuscripts, our analytical workflows adapt directly to your project specifications.
+                Whether developing empirical working papers, policy evaluations, or technical reports, our workflows adapt to your assignment specifications.
               </p>
             </div>
             <div class="bespoke-footer">
@@ -1647,40 +775,75 @@
                 <span class="bespoke-price-title">Pricing: Scope-based quotation</span>
                 <span class="bespoke-price-sub">Determined by nature, scope &amp; technical requirements</span>
               </div>
-              <a href="#enquiry" onclick="selectServiceOption('Professional Research & Analytical Services — Quote Request')" class="btn btn--navy">Request a Quotation</a>
+              <a href="#enquiry" onclick="selectServiceOption('Professional Research & Analytical Services — Quote Request')" class="btn btn--navy btn--full">Request a Quotation</a>
+            </div>
+          </article>
+
+          <article id="cv-advisory" class="card bespoke-card bespoke-card--navy reveal" style="--stagger: 180ms;">
+            <div>
+              <span class="eyebrow">Career &amp; Graduate Positioning</span>
+              <h3 class="h3-card">CV Optimization &amp; Academic Career Advisory</h3>
+              <p>
+                Position your research, quantitative toolkit, and academic milestones for graduate admissions, fellowships, and analytical roles.
+              </p>
+              <ul class="mini-bullets">
+                <li><span class="dot">•</span><span><strong>Academic CV &amp; Resume Restructuring:</strong> Clear presentation of research projects, econometric software, and leadership experience.</span></li>
+                <li><span class="dot">•</span><span><strong>SOPs &amp; Cover Letters:</strong> Structured Statements of Purpose, research statements, and fellowship essays.</span></li>
+                <li><span class="dot">•</span><span><strong>LinkedIn &amp; Portfolio Alignment:</strong> Cohesive professional branding across your CV and online profile.</span></li>
+              </ul>
+            </div>
+            <div class="bespoke-footer">
+              <div>
+                <span class="bespoke-price-title">Pricing: Available upon request</span>
+                <span class="bespoke-price-sub">Tailored to document bundle &amp; application goals</span>
+              </div>
+              <a href="#enquiry" onclick="selectServiceOption('CV Optimization & Academic Career Advisory — Quote Request')" class="btn btn--royal btn--full">Request CV Optimization</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         ENGAGEMENT PROCESS & TERMS (PURE WHITE BAND)
-         ====================================================================== -->
-    <section id="process" class="section section--white">
+    <section id="insights" class="section section--white">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <div class="gold-rule"></div>
+            <span class="eyebrow">Publications &amp; Commentary</span>
+            <h2 class="h2-section" style="margin-bottom: 6px;">Latest Research Insights &amp; Articles</h2>
+            <p class="lead">Methodological guides, econometric notes, and academic career commentary from GUIDE Research &amp; Consulting.</p>
+          </div>
+          <a href="articles.html" class="btn btn--navy">Browse All Articles →</a>
+        </div>
+
+        <div class="grid-12" id="homeArticlesGrid"></div>
+      </div>
+    </section>
+
+    <section id="process" class="section">
       <div class="container">
         <div class="section-header reveal">
           <div class="gold-rule"></div>
           <span class="eyebrow">Engagement Workflow</span>
           <h2 class="h2-section">How an Engagement Works</h2>
-          <p class="lead">A transparent, milestone-driven workflow from initial topic review to submission and defense.</p>
+          <p class="lead">A transparent, milestone-driven workflow from initial brief to submission and defense.</p>
         </div>
 
         <div class="grid-12" style="margin-bottom: 48px;">
           <div class="card step-card reveal" style="--stagger: 0ms;">
             <span class="step-badge">1</span>
             <h3 class="h3-card">Share Your Brief</h3>
-            <p>Send your project topic, department formatting guidelines, and deadline via WhatsApp, email, or the form below.</p>
+            <p>Send your project topic, CV draft, department guidelines, and deadline via WhatsApp, email, or the form below.</p>
           </div>
           <div class="card step-card reveal" style="--stagger: 80ms;">
             <span class="step-badge">2</span>
             <h3 class="h3-card">Confirm Scope &amp; Plan</h3>
-            <p>Select your package, bundle, or custom research scope and begin with Phase 1 of the 3-phase installment plan.</p>
+            <p>Select your package, bundle, or custom scope and begin with Phase 1 of the 3-phase installment plan.</p>
           </div>
           <div class="card step-card reveal" style="--stagger: 160ms;">
             <span class="step-badge">3</span>
             <h3 class="h3-card">Drafting &amp; Analysis</h3>
-            <p>Chapters, datasets, econometric estimations, and reports are delivered progressively at each agreed milestone.</p>
+            <p>Chapters, datasets, econometric estimations, and documents are delivered progressively at each milestone.</p>
           </div>
           <div class="card step-card reveal" style="--stagger: 240ms;">
             <span class="step-badge">4</span>
@@ -1717,10 +880,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         FAQ ACCORDION (COOL OFF-WHITE BAND)
-         ====================================================================== -->
-    <section id="faq" class="section">
+    <section id="faq" class="section section--white">
       <div class="container">
         <div class="section-header reveal" style="text-align: center;">
           <div class="gold-rule" style="margin-inline: auto;"></div>
@@ -1741,11 +901,11 @@
 
           <div class="faq-item" data-open="false">
             <button type="button" class="faq-btn" aria-expanded="false">
-              <span>How is pricing determined for Master's, PhD, and professional research support?</span>
+              <span>How is pricing determined for Master's, PhD, professional research, and CV optimization?</span>
               <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="faq-body">
-              For <strong>Advanced Research Data Support</strong> (Master's and PhD researchers) and <strong>Professional Research &amp; Analytical Services</strong> (independent researchers, policy analysts, and academic professionals), pricing is available upon request and determined by the nature, scope, and technical requirements of each assignment.
+              For <strong>Advanced Research Data Support</strong> (Master's and PhD researchers), <strong>Professional Research &amp; Analytical Services</strong>, and <strong>CV Optimization &amp; Academic Career Advisory</strong>, pricing is available upon request and determined by the nature, scope, and technical requirements of your specific assignment.
             </div>
           </div>
 
@@ -1772,16 +932,13 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         ENQUIRY & QUOTATION FORM (PURE WHITE BAND)
-         ====================================================================== -->
-    <section id="enquiry" class="section section--white">
+    <section id="enquiry" class="section">
       <div class="container">
         <div class="section-header reveal">
           <div class="gold-rule"></div>
           <span class="eyebrow">Interested in Working with GUIDE?</span>
-          <h2 class="h2-section">Discuss Your Research Needs &amp; Request a Quotation</h2>
-          <p class="lead">Kindly feel free to reach out with your project topic, department format, and deadline to get started or request a quotation.</p>
+          <h2 class="h2-section">Discuss Your Research or CV Needs &amp; Request a Quotation</h2>
+          <p class="lead">Kindly feel free to reach out with your project topic, department format, CV goals, and deadline to get started.</p>
         </div>
 
         <div class="grid-12">
@@ -1838,6 +995,7 @@
                     <option value="Academic Journals Sourcing — ₦10,000">Academic Journals Sourcing — ₦10,000</option>
                     <option value="Advanced Research Data Support (Master's / PhD) — Quote Request">Advanced Research Data Support (Master's / PhD) — Request Quote</option>
                     <option value="Professional Research & Analytical Services — Quote Request">Professional Research &amp; Analytical Services — Request Quote</option>
+                    <option value="CV Optimization & Academic Career Advisory — Quote Request">CV Optimization &amp; Academic Career Advisory — Request Quote</option>
                     <option value="Free Sample Request">Request Copy of Previous Project (Sample)</option>
                   </select>
                 </div>
@@ -1849,14 +1007,14 @@
                 </div>
 
                 <div class="field field--full">
-                  <label for="departmentFormat">Academic Level, Department &amp; Referencing Format</label>
-                  <input class="input" type="text" id="departmentFormat" name="departmentFormat" placeholder="e.g. MSc Economics — APA 7th Edition / Departmental Manual" />
+                  <label for="departmentFormat">Academic Level, Department &amp; Referencing / Document Format</label>
+                  <input class="input" type="text" id="departmentFormat" name="departmentFormat" placeholder="e.g. MSc Economics — APA 7th Edition / Graduate School CV & SOP" />
                 </div>
 
                 <div class="field field--full">
-                  <label for="researchTopic">Project Topic or Analytical Scope *</label>
-                  <textarea class="textarea" id="researchTopic" name="researchTopic" placeholder="Share your project topic, data requirements, or technical scope..." required></textarea>
-                  <span class="error-msg">Please enter your project topic or research needs.</span>
+                  <label for="researchTopic">Project Topic, Analytical Scope or CV Goals *</label>
+                  <textarea class="textarea" id="researchTopic" name="researchTopic" placeholder="Share your project topic, technical requirements, or CV optimization goals..." required></textarea>
+                  <span class="error-msg">Please enter your project topic or enquiry details.</span>
                 </div>
               </div>
 
@@ -1866,7 +1024,7 @@
               </div>
 
               <p class="handoff-note">
-                Clicking either button prepares your structured research brief and opens WhatsApp or your email app so you can complete sending the message directly.
+                Clicking either button prepares your structured brief and opens WhatsApp or your email app so you can complete sending the message directly.
               </p>
 
               <div class="feedback-banner" id="formFeedback" role="status" aria-live="polite"></div>
@@ -1877,16 +1035,13 @@
     </section>
   </main>
 
-  <!-- ========================================================================
-       DEEP NAVY FOOTER
-       ======================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
           <div style="font-size: 20px; font-weight: 700; margin-bottom: 10px;">GUIDE Research &amp; Consulting</div>
           <p style="font-size: 14.5px; color: rgba(255, 255, 255, 0.82); max-width: 44ch;">
-            Academic research guidance, econometric modelling, postgraduate data support, and analytical consulting.
+            Academic research guidance, econometric modelling, postgraduate data support, CV optimization, and analytical consulting.
           </p>
         </div>
 
@@ -1896,7 +1051,8 @@
             <li><a href="#about">About GUIDE</a></li>
             <li><a href="#services">Core Services</a></li>
             <li><a href="#pricing">Packages &amp; Rates</a></li>
-            <li><a href="#advanced-support">Master's, PhD &amp; Pro</a></li>
+            <li><a href="#cv-advisory">CV &amp; Career Advisory</a></li>
+            <li><a href="articles.html">Research Articles</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
@@ -1913,29 +1069,135 @@
 
       <div class="footer-bottom">
         <span>© 2026 GUIDE Research &amp; Consulting. All rights reserved.</span>
-        <span>Econometric Analysis • Postgraduate Data Support • Research Documentation</span>
+        <span>Econometric Analysis • Postgraduate Data Support • CV Optimization</span>
       </div>
     </div>
   </footer>
 
   <script>
-    // 1. Prevent past dates on deadline input
-    const deadlineInput = document.getElementById('deadlineDate');
-    const todayIso = new Date().toISOString().split('T')[0];
-    if (deadlineInput) {
-      deadlineInput.min = todayIso;
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    // 2. Mobile Navigation Drawer
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html || '';
+      return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+    }
+
+    async function fetchExternalRss(rssUrl) {
+      if (!rssUrl) return [];
+      const sourceLabel = rssUrl.includes('substack') ? 'Substack' : (rssUrl.includes('medium') ? 'Medium' : 'External Essay');
+      try {
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
+        const data = await res.json();
+        if (data.status === 'ok' && Array.isArray(data.items)) {
+          return data.items.map((item, i) => {
+            const cleanText = stripHtml(item.description || item.content);
+            const words = cleanText.split(/\s+/).filter(Boolean).length;
+            return {
+              id: `rss-${i}-${(item.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}`,
+              title: item.title || 'Research Essay',
+              category: (Array.isArray(item.categories) && item.categories[0]) ? item.categories[0] : 'Economics & Commentary',
+              date: (item.pubDate || '').split(' ')[0],
+              readTime: `${Math.max(2, Math.round(words / 200))} min read`,
+              sourceLabel,
+              externalUrl: item.link || rssUrl,
+              summary: cleanText.slice(0, 175) + (cleanText.length > 175 ? '...' : '')
+            };
+          });
+        }
+      } catch (e) { /* Fall through to XML proxy */ }
+
+      try {
+        const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`);
+        const wrapped = await res.json();
+        const xml = new DOMParser().parseFromString(wrapped.contents || '', 'text/xml');
+        return Array.from(xml.querySelectorAll('item')).map((el, i) => {
+          const title = el.querySelector('title')?.textContent || 'Research Essay';
+          const link = el.querySelector('link')?.textContent || rssUrl;
+          const desc = stripHtml(el.querySelector('description')?.textContent || '');
+          const pubDate = el.querySelector('pubDate')?.textContent || '';
+          const parsedDate = pubDate ? new Date(pubDate).toISOString().split('T')[0] : '';
+          return {
+            id: `rss-${i}-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}`,
+            title,
+            category: 'Economics & Commentary',
+            date: parsedDate,
+            readTime: '5 min read',
+            sourceLabel,
+            externalUrl: link,
+            summary: desc.slice(0, 175) + (desc.length > 175 ? '...' : '')
+          };
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    (async function loadHomeArticles() {
+      const grid = document.getElementById('homeArticlesGrid');
+      if (!grid) return;
+
+      let nativeArticles = [];
+      let rssUrl = '';
+      try {
+        const res = await fetch('articles.json', { cache: 'no-store' });
+        const payload = await res.json();
+        nativeArticles = Array.isArray(payload.articles) ? payload.articles : [];
+        rssUrl = payload.rssFeedUrl || '';
+      } catch (e) {
+        nativeArticles = [];
+      }
+
+      const rssArticles = await fetchExternalRss(rssUrl);
+      const seenTitles = new Set(nativeArticles.map(a => a.title.toLowerCase().trim()));
+      const merged = [
+        ...nativeArticles,
+        ...rssArticles.filter(r => !seenTitles.has(r.title.toLowerCase().trim()))
+      ].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+      const topThree = merged.slice(0, 3);
+      if (topThree.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column: span 12;"><p>New research articles and essays are being prepared. Check back soon.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = topThree.map((art, idx) => {
+        const href = art.externalUrl ? escapeHtml(art.externalUrl) : `articles.html#${encodeURIComponent(art.id)}`;
+        const target = art.externalUrl ? `target="_blank" rel="noopener"` : '';
+        const linkLabel = art.sourceLabel ? `Read on ${escapeHtml(art.sourceLabel)} ↗` : 'Read Full Article →';
+        return `
+          <article class="card article-preview-card reveal is-visible" style="--stagger: ${idx * 90}ms;">
+            <div>
+              <div class="article-meta-row">
+                <span class="cat-pill">${escapeHtml(art.category)}</span>
+                <span>${art.sourceLabel ? `<span class="source-badge">${escapeHtml(art.sourceLabel)}</span>` : escapeHtml(art.readTime || '4 min read')}</span>
+              </div>
+              <h3 class="h3-card">${escapeHtml(art.title)}</h3>
+              <p>${escapeHtml(art.summary)}</p>
+            </div>
+            <a href="${href}" ${target} class="read-more-link">${linkLabel}</a>
+          </article>
+        `;
+      }).join('');
+    })();
+
+    const deadlineInput = document.getElementById('deadlineDate');
+    const todayIso = new Date().toISOString().split('T')[0];
+    if (deadlineInput) deadlineInput.min = todayIso;
+
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
-
     if (mobileMenuBtn && mobileDrawer) {
       mobileMenuBtn.addEventListener('click', () => {
         const isOpen = mobileDrawer.classList.toggle('is-open');
         mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
       });
-
       mobileDrawer.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => {
           mobileDrawer.classList.remove('is-open');
@@ -1944,7 +1206,6 @@
       });
     }
 
-    // 3. Choreographed Scroll-Triggered Reveal
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
@@ -1955,13 +1216,11 @@
           }
         });
       }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-
       revealEls.forEach((el) => observer.observe(el));
     } else {
       revealEls.forEach((el) => el.classList.add('is-visible'));
     }
 
-    // 4. FAQ Accordion
     document.querySelectorAll('.faq-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = btn.closest('.faq-item');
@@ -1971,12 +1230,9 @@
       });
     });
 
-    // 5. Pre-select Service Option & Highlight Selected Row in Royal Blue
     function selectServiceOption(label, triggerBtn) {
       const selectEl = document.getElementById('serviceSelect');
-      if (selectEl) {
-        selectEl.value = label;
-      }
+      if (selectEl) selectEl.value = label;
 
       document.querySelectorAll('.rate-table tr').forEach((row) => {
         row.classList.remove('is-selected');
@@ -1991,15 +1247,11 @@
       }
 
       const enquirySection = document.getElementById('enquiry');
-      if (enquirySection) {
-        enquirySection.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (enquirySection) enquirySection.scrollIntoView({ behavior: 'smooth' });
     }
 
-    // 6. Form Validation & Handoff
     function validateForm() {
       let valid = true;
-
       const nameField = document.getElementById('fullName');
       const nameOk = nameField.value.trim().length >= 2;
       nameField.setAttribute('aria-invalid', String(!nameOk));
@@ -2040,7 +1292,7 @@
         `Service / Package: ${service}`,
         `Level, Department & Format: ${format}`,
         `Expected Deadline: ${deadline}`,
-        `Project Topic / Needs: ${topic}`
+        `Topic / Scope / Goals: ${topic}`
       ].join('\n');
     }
 
@@ -2050,7 +1302,6 @@
     formEl.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!validateForm()) return;
-
       const text = encodeURIComponent(buildMessage());
       feedbackEl.className = 'feedback-banner is-visible';
       feedbackEl.textContent = 'Your brief is ready. Please complete sending the message in the WhatsApp window that opens.';
@@ -2059,11 +1310,9 @@
 
     document.getElementById('emailSubmitBtn').addEventListener('click', () => {
       if (!validateForm()) return;
-
       const service = document.getElementById('serviceSelect').value;
-      const subject = encodeURIComponent(`Research Enquiry: ${service}`);
+      const subject = encodeURIComponent(`Consultancy Enquiry: ${service}`);
       const body = encodeURIComponent(buildMessage());
-
       feedbackEl.className = 'feedback-banner is-visible';
       feedbackEl.textContent = 'Your brief is ready. Please complete sending the email in your mail application.';
       window.location.href = `mailto:theguideanalysis@gmail.com?subject=${subject}&body=${body}`;
