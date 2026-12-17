@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Research Insights &amp; Articles — GUIDE Research &amp; Consulting</title>
-  <meta name="description" content="Econometric guides, empirical research notes, academic writing standards, and CV optimization insights by GUIDE Research & Consulting." />
+  <title>Insights — GUIDE Research &amp; Analytics</title>
+  <meta name="description" content="Econometric guides, empirical research notes, academic writing standards, and CV optimisation insights by GUIDE Research & Analytics." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101B69'/%3E%3Crect x='7' y='17' width='3.5' height='8' fill='%23FFFFFF'/%3E%3Crect x='13' y='13' width='3.5' height='12' fill='%23FFFFFF'/%3E%3Crect x='19' y='9' width='3.5' height='16' fill='%23D5A642'/%3E%3Cpath d='M7 13L14 9L22 6' stroke='%23D5A642' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -105,13 +105,13 @@
         </svg>
         <span>
           <span class="brand-name">GUIDE</span>
-          <span class="brand-sub">Research &amp; Consulting</span>
+          <span class="brand-sub">Research &amp; Analytics</span>
         </span>
       </a>
 
       <div class="nav-actions">
         <a href="index.html" class="btn btn--outline">← Main Site</a>
-        <a href="index.html#enquiry" class="btn btn--navy">Request a Quote</a>
+        <a href="index.html#enquiry" class="btn btn--navy">Request a Quotation</a>
       </div>
     </div>
   </header>
@@ -156,7 +156,7 @@
       <div class="reader-cta">
         <div>
           <strong style="display: block; font-size: 16px;">Need help applying this to your research or CV?</strong>
-          <span style="font-size: 13.5px; color: rgba(255,255,255,0.82);">Reach out to GUIDE Research &amp; Consulting for tailored guidance.</span>
+          <span style="font-size: 13.5px; color: rgba(255,255,255,0.82);">Reach out to GUIDE Research &amp; Analytics for tailored guidance.</span>
         </div>
         <a href="index.html#enquiry" class="btn btn--royal" style="background-color: var(--gold-academic); color: var(--slate-midnight);">Request a Consultation</a>
       </div>
@@ -165,7 +165,8 @@
 
   <footer class="site-footer">
     <div class="container footer-row">
-      <span>© 2026 GUIDE Research &amp; Consulting.</span>
+      <span>© 2026 GUIDE Research &amp; Analytics.</span>
+      <span><a href="terms.html" style="color: rgba(255,255,255,0.85);">Terms</a> &middot; <a href="privacy.html" style="color: rgba(255,255,255,0.85);">Privacy</a> &middot; <a href="refunds.html" style="color: rgba(255,255,255,0.85);">Refunds</a></span>
       <span>WhatsApp: 09010175707 • Email: theguideanalysis@gmail.com</span>
     </div>
   </footer>
@@ -214,7 +215,7 @@
               category: (Array.isArray(item.categories) && item.categories[0]) ? item.categories[0] : 'Economics & Commentary',
               date: (item.pubDate || '').split(' ')[0],
               readTime: `${Math.max(2, Math.round(words / 200))} min read`,
-              author: item.author || 'GUIDE Research & Consulting',
+              author: item.author || 'GUIDE Research & Analytics',
               sourceLabel,
               externalUrl: item.link || rssUrl,
               summary: cleanText.slice(0, 185) + (cleanText.length > 185 ? '...' : ''),
@@ -243,7 +244,7 @@
             category: 'Economics & Commentary',
             date: parsedDate,
             readTime: '5 min read',
-            author: 'GUIDE Research & Consulting',
+            author: 'GUIDE Research & Analytics',
             sourceLabel,
             externalUrl: link,
             summary: desc.slice(0, 185) + (desc.length > 185 ? '...' : ''),
@@ -355,7 +356,7 @@
 
       document.getElementById('readerCategory').textContent = art.category;
       document.getElementById('readerTitle').textContent = art.title;
-      document.getElementById('readerMeta').textContent = `${art.author || 'GUIDE Research & Consulting'} • ${art.date || ''} • ${art.readTime || '4 min read'}`;
+      document.getElementById('readerMeta').textContent = `${art.author || 'GUIDE Research & Analytics'} • ${art.date || ''} • ${art.readTime || '4 min read'}`;
       document.getElementById('readerContent').innerHTML = formatArticleBlocks(art.content);
 
       const extWrap = document.getElementById('externalLinkWrap');
